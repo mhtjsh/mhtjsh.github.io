@@ -1,0 +1,305 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Therapeutic Workbench — calibrated drug repurposing with a physics layer</title>
+<meta name="description" content="A research workbench that ranks 14,920 drugs for a disease, with calibrated uncertainty and a physical-chemistry verification layer. Open source.">
+<style>
+:root{--paper:#FBFAF6;--ink:#1D272A;--mute:#5B6A6E;--rule:#E3E0D6;--card:#fff;--blue:#2F6FA8;--orange:#E4572E;--teal:#2EA38F;--gold:#F2B134;--wash:#F3F1EA;--code:#F0EEE6}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--paper);color:var(--ink);font:17px/1.65 Inter,system-ui,-apple-system,"Segoe UI",Helvetica,Arial,sans-serif;-webkit-font-smoothing:antialiased}
+a{color:var(--blue);text-decoration:none;border-bottom:1px solid color-mix(in srgb,var(--blue) 35%,transparent)}
+a:hover{border-bottom-color:var(--blue)}
+.wrap{max-width:1040px;margin:0 auto;padding:0 20px}
+.narrow{max-width:760px}
+nav{position:sticky;top:0;z-index:10;background:color-mix(in srgb,var(--paper) 92%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--rule)}
+nav .wrap{display:flex;align-items:center;gap:22px;height:54px;overflow-x:auto;white-space:nowrap}
+nav b{font-weight:800;letter-spacing:-.01em}
+nav a{border:0;color:var(--mute);font-size:14.5px}
+nav a:hover{color:var(--ink)}
+nav .sp{flex:1}
+header.hero{padding:72px 0 28px}
+.kicker{font-size:13px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--blue)}
+h1{font-size:clamp(34px,6vw,58px);line-height:1.05;letter-spacing:-.03em;margin:.35em 0 .3em;font-weight:800}
+h1 em{font-style:normal;color:var(--blue)}
+.lead{font-size:clamp(18px,2.2vw,21px);color:var(--mute);max-width:720px;margin:0 0 26px}
+.btns{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:34px}
+.btn{display:inline-block;padding:10px 18px;border-radius:10px;border:1px solid var(--ink);color:var(--ink);font-weight:600;font-size:15px}
+.btn.p{background:var(--ink);color:var(--paper)}
+.shot{display:block;width:100%;border-radius:14px;border:1px solid var(--rule);box-shadow:0 18px 50px -24px rgba(0,0,0,.35);background:var(--card)}
+figure{margin:28px 0}
+figcaption{font-size:14.5px;color:var(--mute);margin-top:10px;line-height:1.55}
+figcaption b{color:var(--ink)}
+section{padding:54px 0;border-top:1px solid var(--rule)}
+h2{font-size:clamp(26px,3.6vw,36px);letter-spacing:-.02em;line-height:1.15;margin:0 0 .5em;font-weight:800}
+h3{font-size:20px;margin:1.6em 0 .3em;letter-spacing:-.01em}
+p{margin:.7em 0}
+.tag{display:inline-block;font-size:12px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;padding:3px 10px;border-radius:99px;margin-bottom:8px}
+.t1{background:color-mix(in srgb,var(--orange) 15%,transparent);color:var(--orange)}
+.t2{background:color-mix(in srgb,var(--blue) 15%,transparent);color:var(--blue)}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+@media(max-width:760px){.grid2,.grid3{grid-template-columns:1fr}}
+.card{background:var(--card);border:1px solid var(--rule);border-radius:14px;padding:18px 20px}
+.card h4{margin:0 0 6px;font-size:16px}
+.card p{margin:0;font-size:15px;color:var(--mute)}
+.num{font-size:34px;font-weight:800;letter-spacing:-.02em;line-height:1.1}
+.num small{display:block;font-size:13px;font-weight:500;color:var(--mute);letter-spacing:0;margin-top:4px}
+table{border-collapse:collapse;width:100%;font-size:15px;margin:16px 0}
+th,td{text-align:left;padding:9px 12px;border-bottom:1px solid var(--rule);vertical-align:top}
+th{font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--mute)}
+td.n,th.n{text-align:right;font-variant-numeric:tabular-nums}
+tr.hl td{background:color-mix(in srgb,var(--blue) 8%,transparent);font-weight:600}
+.scroll{overflow-x:auto}
+code,pre{font:14px/1.5 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;background:var(--code);border-radius:6px}
+code{padding:1px 6px}
+pre{padding:14px 16px;overflow-x:auto;border:1px solid var(--rule)}
+.callout{border-left:4px solid var(--gold);background:color-mix(in srgb,var(--gold) 12%,transparent);padding:14px 18px;border-radius:0 10px 10px 0;margin:22px 0;font-size:16px}
+.callout.neg{border-color:var(--orange);background:color-mix(in srgb,var(--orange) 10%,transparent)}
+ul.tight{padding-left:1.2em}ul.tight li{margin:.35em 0}
+footer{padding:40px 0 70px;border-top:1px solid var(--rule);color:var(--mute);font-size:14.5px}
+details{background:var(--card);border:1px solid var(--rule);border-radius:12px;padding:0 18px;margin:10px 0}
+summary{cursor:pointer;font-weight:700;padding:14px 0;list-style:none;font-size:17px}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";float:right;color:var(--mute);font-weight:400}
+details[open] summary::after{content:"\2212"}
+details p{margin:0 0 16px;font-size:16px}
+.pair{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+@media(max-width:760px){.pair{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<nav><div class="wrap">
+  <b>Therapeutic Workbench</b>
+  <a href="#system">System</a><a href="#questions">Hard questions</a><a href="#uq">Uncertainty</a><a href="#physics">Physics</a><a href="#toolbox">Toolbox</a><a href="#results">Results</a><a href="#run">Run it</a>
+  <span class="sp"></span>
+  <a href="https://github.com/mhtjsh/therapeutic-workbench">GitHub</a>
+</div></nav>
+
+<header class="hero"><div class="wrap">
+  <div class="kicker">Open-source research workbench</div>
+  <h1>A drug-repurposing system built to be <em>argued with</em>.</h1>
+  <p class="lead">It ranks all 14,920 drugs for a disease from five merged knowledge graphs, attaches a calibrated probability and a conformal set to every candidate, then checks each molecule against physical chemistry that is allowed to disagree. This page is the scientific case, including every place it fails.</p>
+  <div class="btns">
+    <a class="btn p" href="https://github.com/mhtjsh/therapeutic-workbench">View on GitHub</a>
+    <a class="btn" href="https://github.com/mhtjsh/therapeutic-workbench/blob/main/docs/TECHNICAL_REPORT.md">Technical report</a>
+    <a class="btn" href="#run">Run it yourself</a>
+  </div>
+  <img class="shot" src="img/workbench-rich.png" alt="Workbench ranking drugs for inflammatory bowel disease, with a 121-node knowledge subgraph and a traced claim">
+  <p style="font-size:14.5px;color:var(--mute);margin-top:10px">Ranking drugs for inflammatory bowel disease. Left: candidates with calibrated probability and flags. Centre: a 121-node subgraph with one claim traced in pink. Right: the confounders that cut ustekinumab's probability from 37.8% to 17.0%, and the channels behind it.</p>
+  <p style="font-size:14px;color:var(--mute)"><b>Candidates are computational hypotheses, never clinical advice.</b> A calibrated probability here means the pair resembles a recorded indication, not that the drug will work in patients.</p>
+</div></header>
+
+<section id="system"><div class="wrap">
+  <h2>The whole system in one figure</h2>
+  <p class="narrow">Retrieval over a knowledge graph is the base layer, and it is not new: OptimusKG, KG-RAG and text-to-Cypher systems precede it. The product is what happens after retrieval. A ranking is only useful if you can tell how much to trust each number, and a graph-only ranking can propose a molecule that cannot physically do the job.</p>
+  <figure>
+    <img class="shot" src="img/figure1-system.svg" alt="Figure 1: the system from question to decision">
+    <figcaption><b>Figure 1.</b> A question is resolved against independent knowledge graphs by typed, read-only queries, then scored by 17 evidence channels. The two cornerstones come after: calibrated uncertainty (isotonic calibration, conformal sets, confounder screens, a diffuse-ranking discount), then nine physical checks that may disagree with the ranker. The output is a decision with its provenance.</figcaption>
+  </figure>
+  <div class="grid3">
+    <div class="card"><h4>Precise retrieval</h4><p>A deterministic language layer runs first. The LLM only extracts entity spans. 26 typed, read-only Cypher templates fetch the evidence. Free-form text-to-Cypher is not on the main path.</p></div>
+    <div class="card"><h4>Evidence that accretes</h4><p>Independent graphs are joined on shared identifiers only. Agreement between independent sources counts as corroboration; a single-source claim is flagged as one.</p></div>
+    <div class="card"><h4>Provenance everywhere</h4><p>Every claim traces to the exact graph edges, papers or trials behind it, with a strict precedence: curated, registry, literature, derived, model.</p></div>
+  </div>
+</div></section>
+
+<section id="questions"><div class="wrap">
+  <h2>Ten questions a sceptical scientist should ask</h2>
+  <p class="narrow">These are the objections we would raise against this system. Each answer is a measured number from the repository, and several are not flattering.</p>
+  <div class="qa">
+  <details open><summary>1. Does the ranking predict which drugs actually work?</summary><p><b>No.</b> We tested it on repoDB, which lists 6,677 approved and 4,123 genuinely failed drug–indication pairs. Among pairs the graph already calls indications, the composite separates approved from failed at AUROC <b>0.496</b>, which is chance. It ranks <i>trial-worthiness</i>: which pairs a research programme would plausibly test. The label it is calibrated against is "resembles a recorded indication", not clinical success.</p></details>
+  <details><summary>2. Isn't 0.28 average precision just popularity? Famous drugs are indicated for everything.</summary><p>A popularity-only prior reaches AP 0.078 and AUROC 0.941, which is why AUROC is not the headline. The composite gets 3.5 times that AP. But the popularity prior is also <i>inverted</i> on the approved-versus-failed test (AUROC 0.296: blockbusters are trialled for everything and fail often). The degree prior is therefore a feature handed to the model and a confounder flagged per candidate, never something we z-score away.</p></details>
+  <details><summary>3. Are your held-out numbers clean?</summary><p>Three times in this project a number looked too good and was a leak: a drug's own indications building the profile that predicted them (AP 0.847 fell to 0.583 once half were hidden), ontology parents and children relabelling the answer, and a 1:60 negative sample that let <i>random</i> score Recall@50 of 0.6. The shipped 900/200/200 fit has a fourth, softer problem: its TxGNN embeddings used edge-level holdout, so the network had seen most drugs of the test diseases. The 80/10/10 split below retrains TxGNN on the training diseases only. Composite AP falls from 0.276 to <b>0.172</b>. That is the number to quote.</p></details>
+  <details><summary>4. Does it work for a drug nobody has an indication for yet?</summary><p>This is the time-split question (train on what was known at the end of 2018, test on drugs first approved 2021 to 2023, their indication rows hidden from every feature). It is the hardest setting, because the popularity signal that carries much of the disease-split result is blind to a new drug. The result is in the <a href="#temporal">temporal section</a>.</p></details>
+  <details><summary>5. Is the probability calibrated, or just rescaled?</summary><p>Expected calibration error falls from 0.618 (raw sigmoid) to 0.0008 after isotonic regression fitted on held-out diseases, with a Cox slope, Spiegelhalter test and a separate check of the top 1% where decisions are made (predicted 0.0930, observed 0.0929). The caveat in question 1 applies: it is calibrated to the recorded-indication label, and unknown pairs are treated as negatives, so the true positive rate among "unknown" pairs is higher than the label says.</p></details>
+  <details><summary>6. Do the conformal sets cover what they claim?</summary><p>Mostly. At a 0.90 target the shipped fit covers 0.908 and the strict 80/10/10 split covers <b>0.890</b>, a slight under-cover. Pooled calibration hid a 15-point failure on well-studied diseases (a perfect model puts the worst of 200 positives at percentile 0.987 of 14,920, so a pooled quantile under-covers them); stratifying by recorded-drug count and normalising rank fixed it. We did not invent conformal prediction for repurposing: Farquhar (SSRN 6669645) did, with 91.1% coverage on a different task.</p></details>
+  <details><summary>7. Do the physics tools add information, or decorate?</summary><p>Modestly. On repoDB the physics screen is the only signal above chance (AUROC 0.563). Individually the tools are weaker than published models: our ionisation tool scores balanced accuracy 0.727 (AUROC 0.794) on 7,805 B3DB compounds, where published ML reaches 0.85 to 0.91 AUROC on the TDC BBB set. The <code>descriptors</code> tool sits at 0.540, near chance, and gets almost no vote weight. The in-sample accuracies we first measured (30/31, 27/29, 5/6) were flattering by up to 25 points, so we report only held-out numbers.</p></details>
+  <details><summary>8. Is this docking? Does it model binding?</summary><p>No. There is no receptor, force field or conformer sampling, and the system never claims otherwise. It reports measured ChEMBL affinities where they exist, and UniProt-curated contact residues, labelled as curated residues rather than detected pockets.</p></details>
+  <details><summary>9. Are the knowledge-graph layers really independent evidence?</summary><p>Partly. Hetionet's binding edges overlap OptimusKG's by 13.7%, which is enough independence to give a single-source flag meaning. But adding the layers moved ranking AP by only +1.4%, which is within noise; the chemical-similarity and domain-family channels did too (0.2771 to 0.2752 and 0.2789). The value of extra layers is corroboration and flagging, not accuracy.</p></details>
+  <details><summary>10. What is actually new?</summary><p>Not retrieval, not conformal prediction for repurposing. The narrower claim: isotonic-calibrated probabilities with a reported ECE, label-conditional conformal sets, per-prediction confounder flags and a physics layer with per-tool limits, evaluated by full ranking of every drug instead of sampled negatives. We found no published repurposing system that reports ECE.</p></details>
+  </div>
+</div></section>
+
+<section id="uq"><div class="wrap">
+  <span class="tag t1">Cornerstone 1</span>
+  <h2>Uncertainty quantification you can audit</h2>
+  <p class="narrow">Most repurposing systems output a score. This one outputs a probability, then shows evidence that it is one.</p>
+  <figure>
+    <img class="shot" src="img/figure2-uncertainty.png" alt="Figure 2: conformal coverage against target, coverage by difficulty band, physics tool vote weights">
+    <figcaption><b>Figure 2.</b> Drawn from the shipped artefacts, not a notebook. <b>A</b> observed conformal coverage against its target. <b>B</b> coverage in each disease-difficulty band. <b>C</b> each physics tool's vote weight is its held-out balanced accuracy.</figcaption>
+  </figure>
+
+  <div class="grid3" style="margin:26px 0">
+    <div class="card"><div class="num">0.618 → 0.0008<small>expected calibration error, before and after isotonic calibration, on held-out diseases</small></div></div>
+    <div class="card"><div class="num">0.908<small>conformal coverage at a 0.90 target (900/200/200 fit); 0.890 on the stricter 80/10/10 split</small></div></div>
+    <div class="card"><div class="num">8 tests<small>confounder screens that multiply a trust factor into every probability</small></div></div>
+  </div>
+
+  <h3>Calibration</h3>
+  <p class="narrow">The ensemble's raw score is not a probability. Isotonic regression maps it to one, fitted on diseases the ensemble never trained on. In the decision region (the top 1% of pairs), the model predicts 0.0930 and the observed rate is 0.0929.</p>
+  <h3>Label-conditional conformal sets</h3>
+  <p class="narrow">A conformal set is the list of drugs the model cannot rule out at a stated confidence. Pooling calibration across diseases hid a 15-point failure: diseases with many known drugs have structurally lower-percentile positives (a perfect model still puts the worst of 200 positives at percentile 0.987 of 14,920), so a pooled quantile under-covered exactly the well-studied diseases. Stratifying by how many drugs the graph already lists (Mondrian bands) and normalising rank by that count brought every band to within 0.003 to 0.026 of nominal.</p>
+  <h3>Uncertainty that rises when the ranking is diffuse</h3>
+  <p class="narrow">Borrowed from top-k and top-p sampling in language models. If the probability mass is spread over 152 of 200 candidates, the model is not discriminating, and every individual number is discounted and flagged.</p>
+  <div class="pair">
+    <figure style="margin:0"><img class="shot" src="img/physics-top-light.png" alt="Ranking uncertainty tiles: nucleus size, entropy, first versus second gap"><figcaption>The diffuse-ranking tiles for Alzheimer disease: nucleus 152 of 200, normalised entropy 0.967. The screen says so in plain words.</figcaption></figure>
+    <figure style="margin:0"><img class="shot" src="img/workbench-why-light.png" alt="Calibrated probability, evidence channels and traced claim"><figcaption>One candidate: calibrated P, the evidence channels that built it, and the claim traced through the graph.</figcaption></figure>
+  </div>
+  <h3>Eight confounder tests</h3>
+  <p class="narrow">A knowledge graph can fool a model in specific ways. Each candidate is tested for: <code>degree_prior</code> (explained by popularity alone), <code>ontology_leak</code> (a parent or child disease already lists it), <code>comorbidity</code> (one similar disease carries all the evidence), <code>hub_gene</code>, <code>single_channel</code>, <code>single_source</code>, <code>adr_conflict</code> and <code>contraindicated</code>. Flags are shown, and each multiplies into the trust factor.</p>
+</div></section>
+
+<section id="physics"><div class="wrap">
+  <span class="tag t2">Cornerstone 2</span>
+  <h2>Physics calibration, as the last stage</h2>
+  <p class="narrow">Graph evidence says a drug is connected to a disease. It cannot say whether the molecule can reach the target tissue, avoids the hERG channel, or carries a reactive group. Nine independent checks run on every candidate, each against an absolute criterion with no graph evidence and no reference ranking in any number.</p>
+  <div class="scroll"><table>
+    <tr><th>tool</th><th>asks</th><th>held-out check</th></tr>
+    <tr><td><code>ionization</code></td><td>is the physicochemistry consistent with passive CNS exposure?</td><td>7,805 B3DB compounds: balanced accuracy 0.727, AUROC 0.794</td></tr>
+    <tr><td><code>herg</code></td><td>does it carry the hERG pharmacophore (basic centre plus lipophilicity)?</td><td>655 TDC compounds: balanced accuracy 0.628</td></tr>
+    <tr><td><code>descriptors</code></td><td>is it druglike?</td><td>640 compounds: balanced accuracy 0.540, near chance, so low vote weight</td></tr>
+    <tr><td><code>toxicophore</code></td><td>does it match PAINS, Brenk or NIH alerts, or a reactive-metabolite pattern?</td><td>shows the instrument detects what it names; carries no vote</td></tr>
+    <tr><td><code>clearance</code></td><td>which elimination route (ECCS class)?</td><td>shown, no vote: a route is not a quality judgement</td></tr>
+    <tr><td><code>chemotype</code>, <code>property_envelope</code></td><td>is it structurally novel, and inside the envelope of drugs used here?</td><td>descriptive</td></tr>
+    <tr><td>ChEMBL binding, structure</td><td>is there measured binding, and a resolved or predicted structure?</td><td>looked up on demand</td></tr>
+  </table></div>
+  <div class="callout neg"><b>What held-out testing did to our own numbers.</b> The ionisation tool scored 30 of 31 on a handful of textbook drugs. On 7,805 held-out compounds it is 0.697 accuracy, and its vote weight fell accordingly. We report the held-out number and assume every other in-sample tool would fall the same way.</div>
+  <ul class="tight narrow">
+    <li><b>Each tool reports a verdict, a confidence and its own limits.</b> The limits are shown next to the score in the interface.</li>
+    <li><b>Disagreement is measured, not eyeballed.</b> "Partly disagree" means the top quartile of weighted spread over real candidates, "conflict" the top decile. Adding a tool re-calibrates the flag.</li>
+    <li><b>No docking claims.</b> There is no receptor, force field or conformer sampling. Curated binding-site residues from UniProt are labelled as curated contact residues, never as pockets.</li>
+  </ul>
+  <div class="pair">
+    <figure style="margin:0"><img class="shot" src="img/physics-detail-light.png" alt="Per-tool physics scores for melatonin"><figcaption>One candidate: structure drawn from the same RDKit object the numbers come from, an adjudicated score, and where the tools stand.</figcaption></figure>
+    <figure style="margin:0"><img class="shot" src="img/physics-detail2-light.png" alt="Per-tool verdicts with measured accuracy and limits"><figcaption>Every tool shows its measured accuracy and what it cannot see.</figcaption></figure>
+  </div>
+</div></section>
+
+<section id="toolbox"><div class="wrap">
+  <h2>The toolbox</h2>
+  <p class="narrow">Everything the system computes, with the question each part answers. Adding a channel, filter or physics tool is a single function in the code.</p>
+
+  <h3>17 evidence channels</h3>
+  <p class="narrow">Each is z-scored against a degree-matched null so a hub gene or a famous drug does not win by being well connected. The combiner takes 24 features: these channels plus the popularity prior, raw copies of three channels, and a count of positive channels.</p>
+  <div class="scroll"><table>
+    <tr><th>channel</th><th>biological question</th></tr>
+    <tr><td><code>gene_direct</code></td><td>Are the drug's targets the disease's genes? Weighted by inverse promiscuity, so hub genes count less.</td></tr>
+    <tr><td><code>ppi_proximity</code></td><td>Do its targets sit next to disease genes in the interactome (network proximity)?</td></tr>
+    <tr><td><code>string_prox</code></td><td>The same, on STRING's weighted interactions, which OptimusKG lacks.</td></tr>
+    <tr><td><code>pathway</code>, <code>go_bp</code>, <code>go_mf</code>, <code>go_cc</code></td><td>Shared Reactome pathways and GO process, function and component.</td></tr>
+    <tr><td><code>tissue</code></td><td>Are its targets expressed where the disease genes are?</td></tr>
+    <tr><td><code>pheno_treat</code> / <code>pheno_adr</code></td><td>Is it indicated for the disease's own symptoms, and does it cause them (counter-evidence)?</td></tr>
+    <tr><td><code>dis_transfer</code></td><td>Is it used in diseases similar to this one by genes and phenotypes?</td></tr>
+    <tr><td><code>drug_transfer</code></td><td>Is it similar, by target profile, to the drugs that already treat this disease?</td></tr>
+    <tr><td><code>exposure</code></td><td>Does it touch genes linked to the disease's environmental exposures?</td></tr>
+    <tr><td><code>txgnn</code></td><td>A graph foundation model (TxGNN, re-implemented in pure PyTorch) trained on the graph with zero-shot disease embeddings.</td></tr>
+    <tr><td><code>het_binds</code>, <code>kg_consensus</code></td><td>Does Hetionet's BindingDB-derived binding agree, and how many independent graphs assert the target edges?</td></tr>
+    <tr><td><code>chem_similarity</code></td><td>ECFP4 similarity to drugs used in similar diseases.</td></tr>
+    <tr><td><code>domain_share</code></td><td>Does the target share an InterPro family with the disease gene (the classical off-target route)?</td></tr>
+  </table></div>
+
+  <h3>Eight confounder tests</h3>
+  <div class="scroll"><table>
+    <tr><th>test</th><th>the way a knowledge graph fools you</th></tr>
+    <tr><td><code>degree_prior</code></td><td>The rank is explained by how connected the drug is, not by the disease.</td></tr>
+    <tr><td><code>ontology_leak</code></td><td>A parent or child disease already lists the drug, so this is relabelling.</td></tr>
+    <tr><td><code>comorbidity</code></td><td>One similar disease carries all the transfer evidence, a backdoor path.</td></tr>
+    <tr><td><code>hub_gene</code></td><td>The evidence runs through a promiscuous gene.</td></tr>
+    <tr><td><code>single_channel</code>, <code>single_source</code></td><td>Only one channel or one source graph supports it.</td></tr>
+    <tr><td><code>adr_conflict</code>, <code>contraindicated</code></td><td>The drug causes the disease's symptoms, or is recorded as contraindicated.</td></tr>
+  </table></div>
+
+  <h3>Nine physics and ADMET tools</h3>
+  <p class="narrow">Seven run offline on every candidate in about 3.5 ms per molecule; two query ChEMBL and AlphaFold on demand. A tool's vote weight is its held-out accuracy, read from a file that only the validation script writes. A tool that has not been re-validated reports "not validated" and votes at 0.5.</p>
+  <div class="scroll"><table>
+    <tr><th>tool</th><th>what it computes</th><th>limit stated in the interface</th></tr>
+    <tr><td><code>descriptors</code></td><td>RDKit MW, cLogP, TPSA, HBD/HBA, Fsp3, QED with Lipinski, Veber, Egan and Ghose rules</td><td>Near-vacuous as a binary verdict: it calls almost everything druglike.</td></tr>
+    <tr><td><code>ionization</code></td><td>Ionisable groups by SMARTS, logD at pH 7.4, CNS-MPO and a BBB verdict. Raised only for nervous-system and psychiatric diseases.</td><td>Blind to every route into the brain that is not passive: carriers, receptor-mediated transcytosis, adsorptive transcytosis (the cationic-peptide route), and a disrupted barrier. A peptide stays not checkable.</td></tr>
+    <tr><td><code>herg</code></td><td>Basic centre plus cLogP risk rule, scored against clinical QT history</td><td>Tuned to marketed drugs: specificity 0.285 on a general 13,445-compound library. Misses atenolol and metoprolol.</td></tr>
+    <tr><td><code>toxicophore</code></td><td>PAINS, Brenk and NIH catalogues kept separate, plus 14 reactive-metabolite alerts, each reporting the SMARTS that matched</td><td>A match says a chemist would want a reason, not that the drug is toxic. Absence is not safety.</td></tr>
+    <tr><td><code>clearance</code></td><td>ECCS class (Varma 2015): which organ eliminates it</td><td>Shown, never votes: a route is not a quality judgement.</td></tr>
+    <tr><td><code>chemotype</code></td><td>Morgan/Tanimoto similarity to drugs already used for the disease</td><td>Low similarity is not evidence against activity; it may be a novel chemotype.</td></tr>
+    <tr><td><code>property_envelope</code></td><td>Whether seven to eight properties sit inside the p10–p90 envelope of drugs already used</td><td>Descriptive, and the reference set is small.</td></tr>
+    <tr><td><code>measured_affinity</code></td><td>ChEMBL Ki, Kd, IC50, EC50: measured biophysics rather than a score</td><td>Only where the pair was measured.</td></tr>
+    <tr><td><code>structure</code></td><td>AlphaFold pLDDT and PDB availability; gates structure-based reasoning</td><td>Availability, not a binding prediction.</td></tr>
+  </table></div>
+  <p class="narrow">When a candidate cannot be checked the screen says why (a biologic, or no structure recorded) instead of staying blank, because silence next to adalimumab would read as a negative verdict.</p>
+
+  <h3>Search strategies</h3>
+  <p class="narrow">Composable masks over the candidate set. They never touch the evidence or the probability, so calibration stays valid on whatever subset survives: <code>source_area</code> (cross-domain: best drug for IBD from cardiac pathology), <code>cns_penetrant</code>, <code>off_patent</code>, <code>small_molecule</code> and <code>biologic</code>, <code>safety_first</code>, <code>untried</code>, <code>mechanism_echo</code>, <code>orthogonal</code>.</p>
+
+  <h3>Structure and binding sites</h3>
+  <p class="narrow">Molecules are drawn server-side from the same RDKit object the numbers come from, so the picture cannot disagree with them: 2D with SMARTS highlighting, a 3D conformer, and a maximum-common-substructure comparison. UniProt binding-site residues are curated contact residues for 64.2% of drug targets (563 PDB-backed). Curated site, detected pocket and docked pose are three different claims, and only the first is made.</p>
+
+  <h3>Interface and API</h3>
+  <p class="narrow">Answer, Workbench (candidates, 2D and WebGL 3D subgraph, evidence, provenance) and Physics views. Programmatic access: <code>/api/ask</code>, <code>/api/candidates</code>, <code>/api/physics</code>, <code>/api/uncertainty</code>, <code>/api/similar</code>, <code>/api/protein</code>, <code>/api/align</code>, <code>/api/binding_sites</code>, <code>/api/depict</code>, <code>/api/compare_structures</code>, <code>/api/corroborate</code>, <code>/api/literature</code>, <code>/api/subgraph</code> and a validated read-only <code>/api/cypher</code>.</p>
+</div></section>
+
+<section id="layers"><div class="wrap">
+  <h2>Knowledge graph layers</h2>
+  <p class="narrow">Independently curated graphs are merged only on shared identifiers or controlled vocabulary, never free-text names. The payoff is independence, not accuracy: Hetionet's binding edges overlap OptimusKG's by only 13.7%, which gave the single-source flag something real to check against.</p>
+  <div class="scroll"><table>
+    <tr><th>layer</th><th>adds</th><th>licence</th></tr>
+    <tr><td>OptimusKG</td><td>base graph: 14,920 drugs, 36,441 disease nodes, genes, pathways, GO, anatomy, phenotypes, exposures</td><td>CC BY-NC-SA 4.0</td></tr>
+    <tr><td>PrimeKG</td><td>second curated graph, also a comparability benchmark</td><td>CC0</td></tr>
+    <tr><td>Hetionet</td><td>BindingDB-derived drug–gene binding</td><td>CC0</td></tr>
+    <tr><td>STRING v12</td><td>weighted protein–protein interactions (1.68M edges OptimusKG lacks)</td><td>CC BY 4.0</td></tr>
+    <tr><td>UniProt</td><td>sequences, Pfam/InterPro domains, curated binding-site residues</td><td>CC BY 4.0</td></tr>
+    <tr><td>repoDB, B3DB, TDC</td><td>external validation: failed trials, blood–brain barrier, hERG, bioavailability</td><td>see repository</td></tr>
+    <tr><td>PubMed, ClinicalTrials.gov</td><td>live literature and registry, scored after ranking</td><td>public APIs</td></tr>
+  </table></div>
+  <p class="narrow">Literature is deliberately not a model feature. A pair already recorded as an indication is already in PubMed, so co-occurrence would leak the label. It corroborates a prediction the model made without it.</p>
+</div></section>
+
+<section id="results"><div class="wrap">
+  <h2>Results, including the ones that do not flatter us</h2>
+  <p class="narrow">Everything is measured by ranking all 14,920 drugs for each held-out disease, where chance is the base rate (about 1 in 400). Read average precision (AP), not AUROC: at this base rate a popularity-only prior scores AUROC 0.941.</p>
+
+  <h3>Three evaluation regimes</h3>
+  <div class="scroll"><table>
+    <tr><th>protocol</th><th class="n">composite AP</th><th class="n">popularity-only AP</th><th class="n">Recall@50</th><th class="n">median rank</th></tr>
+    <tr><td>900/200/200 disease split</td><td class="n">0.276</td><td class="n">0.078</td><td class="n">0.510</td><td class="n">51</td></tr>
+    <tr class="hl"><td>80/10/10 disease split (TxGNN never sees test diseases)</td><td class="n">0.172</td><td class="n">0.071</td><td class="n">0.350</td><td class="n">166</td></tr>
+    <tr><td>Time split (see below)</td><td class="n" id="tcomp">0.163</td><td class="n" id="tpop">0.0001</td><td class="n" id="tr50">0.411</td><td class="n" id="tmr">200</td></tr>
+  </table></div>
+  <p class="narrow">The first row used TxGNN embeddings trained with edge-level holdout, so the model had already seen most drugs of the test diseases. Treat it as an upper bound. The 80/10/10 split trains TxGNN on the 80% training diseases only, so held-out diseases reach it through its zero-shot module. The two rows use different diseases and are not a controlled comparison, but the direction is what a flattering split would produce; we have not run an ablation that isolates the cause.</p>
+
+  <div id="temporal"><h3 id="temporal-h">Time split, cold-start drugs</h3><p class="narrow">Train on what was known at the end of 2018, calibrate on drugs first approved 2019 to 2020, test on 2021 to 2023, with every held drug's indication rows hidden from all features and TxGNN retrained without them.</p><div class="scroll"><table><tr><th>variant</th><th class="n">mean AP</th><th class="n">Recall@50</th><th class="n">median rank</th></tr><tr><td>ensemble, all features</td><td class="n">0.0005</td><td class="n">0.000</td><td class="n">3,840</td></tr><tr><td>ensemble, history-free</td><td class="n">0.0016</td><td class="n">0.005</td><td class="n">2,079</td></tr><tr><td>logistic, history-free, no TxGNN</td><td class="n">0.079</td><td class="n">0.202</td><td class="n">539</td></tr><tr><td>logistic, history-free (shipped variant)</td><td class="n">0.163</td><td class="n">0.411</td><td class="n">200</td></tr><tr><td>gene_direct channel alone</td><td class="n">0.103</td><td class="n">0.308</td><td class="n">2,188</td></tr><tr><td>TxGNN channel alone</td><td class="n">0.103</td><td class="n">0.307</td><td class="n">535</td></tr><tr><td>popularity prior</td><td class="n">0.0001</td><td class="n">0.000</td><td class="n">12,859</td></tr><tr><td>random</td><td class="n">0.0006</td><td class="n">0.002</td><td class="n">7,770</td></tr></table></div><div class="callout neg"><b>Read carefully.</b> The full ensemble collapses to chance on new drugs. The history-free logistic model reaches AP 0.163, but we tried four variants on this one test fold and kept the best, so that figure is optimistic. Conformal coverage fails under this shift (0.76 at a 0.90 target), and the composite does not beat the gene_direct channel on AP.</div></div>
+
+  <h3>Where it does not work</h3>
+  <div class="callout neg"><b>The composite ranks trial-worthiness, not efficacy.</b> On repoDB, which includes 4,123 genuinely failed drug–indication pairs, the composite cannot separate approved from failed pairs among pairs the graph already calls indications: AUROC <b>0.496</b>, which is chance. The popularity prior is inverted (0.296), and the physics screen is the only signal above chance (0.563). Two other numbers in that probe looked like successes and were circular, so they are not reported as results.</div>
+  <p class="narrow">Other published baselines are not directly comparable: the multiscale interactome paper reports a mean AP of 0.091 on 1,661 drugs with a different graph and holds out drugs rather than diseases. TxGNN's published 0.913 uses one sampled negative per positive, where chance is about 0.5.</p>
+</div></section>
+
+<section id="run"><div class="wrap">
+  <h2>Run it yourself</h2>
+  <p class="narrow">You need a Linux machine with an NVIDIA GPU (8 GB free VRAM or more), Docker, Python 3.12, CUDA, git and cmake, and about 25 GB of disk. The datasets are in the repository; the bootstrap script re-downloads any that are missing.</p>
+<pre>git clone https://github.com/mhtjsh/therapeutic-workbench.git
+cd therapeutic-workbench
+
+cp .env.example .env &amp;&amp; chmod 600 .env
+$EDITOR .env                  # HF_TOKEN, NEO4J_PASSWORD, UI_TOKEN
+
+scripts/00_bootstrap.sh       # python, node, llama.cpp (pinned), TxGemma GGUF, data, Neo4j, frontend
+scripts/serve_all.sh          # http://127.0.0.1:8765</pre>
+  <p class="narrow">Eight idempotent steps; each skips work already done. <code>google/txgemma-9b-chat</code> is licence-gated on Hugging Face, so accept its terms with the account behind <code>HF_TOKEN</code> first. Full details are in <a href="https://github.com/mhtjsh/therapeutic-workbench/blob/main/DEPLOY.md">DEPLOY.md</a>.</p>
+</div></section>
+
+<section id="limits"><div class="wrap">
+  <h2>Limits and what is claimed</h2>
+  <ul class="tight narrow">
+    <li><b>Not the first conformal prediction for repurposing.</b> Farquhar (SSRN 6669645) did that. What is claimed is narrower: calibrated probabilities with a reported ECE, label-conditional conformal sets and per-prediction confounder flags, evaluated by full ranking rather than sampled negatives.</li>
+    <li><b>Retrieval is not novel.</b> It is the base layer.</li>
+    <li>Biologics cannot be judged by the small-molecule physics tools and are marked not assessable. The structure layer covers 67.8% of drugs.</li>
+    <li>The GPU is shared and every question runs an LLM, so there is no queue: fine for a few users, not for a widely posted link.</li>
+    <li>Anything built on OptimusKG, including the fitted models, is <b>non-commercial, share-alike</b>. Code is MIT. See <a href="https://github.com/mhtjsh/therapeutic-workbench/blob/main/DATA_LICENSES.md">DATA_LICENSES.md</a>.</li>
+  </ul>
+</div></section>
+
+<footer><div class="wrap">Therapeutic Workbench · code under the <a href="https://github.com/mhtjsh/therapeutic-workbench/blob/main/LICENSE">MIT licence</a> · <a href="../">mhtjsh.github.io</a></div></footer>
+
+</body>
+</html>
