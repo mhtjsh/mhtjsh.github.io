@@ -81,40 +81,62 @@ body.tw{font-size:17px;font-weight:400;line-height:1.65;background:var(--bg);col
 </div></nav>
 <header class="hero"><div class="wrap">
   <div class="kicker">Therapeutic Workbench &middot; open source</div>
-  <h1>Which drug for which disease, and <em>how much should you believe it</em>?</h1>
-  <p class="lead">The system ranks 14,920 drugs for a disease using five merged knowledge graphs, attaches a probability and a coverage set to each one, and then checks every molecule against physical chemistry. On the strictest test (new diseases the network never saw) the median true indication lands at rank 166 of 14,920; ranking by popularity alone gives 550.</p>
-  <div class="btns"><a class="btn p" href="https://github.com/mhtjsh/therapeutic-workbench">GitHub</a><a class="btn" href="#graph3d">See a real result</a><a class="btn" href="#run">Run it</a></div>
-  <img class="shot" src="img/workbench-rich.png" alt="Workbench ranking drugs for inflammatory bowel disease">
-  <p style="font-size:14.5px;color:var(--text-light);margin-top:8px">The Workbench for inflammatory bowel disease: ranked candidates (left), the 121-node evidence subgraph with one claim traced in pink (centre), the flags that cut ustekinumab from 37.8% to 17.0% (right).</p>
-  <p style="font-size:14px;color:var(--text-muted)">Computational hypotheses only, not clinical advice. A high probability means the pair looks like a recorded indication, not that the drug works in patients.</p>
+  <h1>Rank 14,920 drugs for a disease, and see how far to trust each rank.</h1>
+  <p class="lead">Give it a disease. It returns candidate drugs with a calibrated probability, the genes, pathways and similar diseases behind each one, and a physical-chemistry check on the molecule. It was built to be wrong in visible ways.</p>
+  <div class="grid3" style="margin:6px 0 22px">
+    <div class="card"><div class="num">166 of 14,920<small>median rank of a true indication, for diseases the network never saw. Ranking by popularity alone gives 550.</small></div></div>
+    <div class="card"><div class="num">9.30% vs 9.29%<small>predicted and observed hit rate among the top 1% of pairs, on held-out diseases.</small></div></div>
+    <div class="card"><div class="num">AUROC 0.496<small>on approved versus failed trials, which is chance. It ranks trial-worthiness, not efficacy.</small></div></div>
+  </div>
+  <div class="btns"><a class="btn p" href="https://github.com/mhtjsh/therapeutic-workbench">GitHub</a><a class="btn" href="#example">Worked example</a><a class="btn" href="#run">Run it</a></div>
+  <p style="font-size:14px;color:var(--text-muted)">Computational hypotheses only, not clinical advice.</p>
 </div></header>
+
+<section id="example"><div class="wrap">
+  <h2>One question: what could be repurposed for inflammatory bowel disease?</h2>
+  <img class="shot" src="img/workbench-rich.png" alt="Workbench for inflammatory bowel disease">
+  <figcaption style="font-size:14.5px;color:var(--text-light);margin-top:8px"><b>The Workbench after one query.</b> Left: the 42 drugs already indicated are removed and the rest ranked. Centre: the evidence for ustekinumab as a 121-node subgraph. Right: why its probability is 17.0% and not 37.8%.</figcaption>
+  <div class="read">
+    <div><b>Read the left column</b>Each row has a calibrated probability (P) and an adjusted one (ADJ). Where they differ, a flag in the last column says why.</div>
+    <div><b>Read the centre</b>The pink path is the claim "ustekinumab, IBD", traced through 2 genes, 2 pathways, 2 processes and 3 similar diseases.</div>
+    <div><b>Read the right</b>Two confounders cut the probability by 55%: colitis and Crohn's disease already list the drug (ontology leak), and only one source graph records its targets.</div>
+  </div>
+</div></section>
+
 <section id="graph3d"><div class="wrap">
-  <h2>One real result, as a graph you can turn</h2>
-  <p class="narrow">This is the actual output for inflammatory bowel disease, not a diagram of the software. The orange node is the disease. Each blue sphere is one of the top 8 ranked drugs; its size is the calibrated probability after penalties. Each teal sphere is a gene that drug targets and that is linked to the disease. Drag to orbit, scroll to zoom, click a node to centre it.</p>
-  <div class="legend"><span><i style="background:#E4572E"></i>disease</span><span><i style="background:#2F6FA8"></i>drug (size = adjusted probability)</span><span><i style="background:#2EA38F"></i>shared target gene</span><span><i style="background:#c0392b"></i>drug with an ontology-leak flag</span></div>
+  <h2>Three of the top eight drugs are one mechanism, and the ranking discounts them</h2>
+  <p class="narrow">The same query as a graph. The orange sphere is the disease. Blue spheres are the top 8 drugs, sized by adjusted probability (largest is anakinra at 0.231). Teal spheres are genes that a drug targets and that are linked to the disease. Red spheres are drugs flagged as an ontology leak. Drag to rotate, scroll to zoom, click a sphere to centre it, hover for its numbers.</p>
+  <div class="legend"><span><i style="background:#E4572E"></i>disease</span><span><i style="background:#2F6FA8"></i>drug</span><span><i style="background:#c0392b"></i>drug flagged as ontology leak</span><span><i style="background:#2EA38F"></i>target gene</span></div>
   <div id="g3" class="gbox"></div>
   <p id="g3msg" style="font-size:14px;color:var(--text-muted)"></p>
   <div class="read">
-    <div><b>1. Two genes join three drugs.</b>IL12B and IL23A each connect ustekinumab, guselkumab and risankizumab. They are the same mechanism, the IL-23 pathway, found without being told.</div>
-    <div><b>2. The red ones lose trust.</b>Those three each carry an ontology-leak flag: a parent disease (colitis, Crohn's) already lists them. Their probability falls from 0.378 to 0.170, a cut of 55%.</div>
-    <div><b>3. Etanercept stays higher.</b>It scores 0.365 raw and 0.246 adjusted. Its only flags are a single source and one comorbid disease (psoriasis), a smaller penalty, so it ranks first after adjustment.</div>
+    <div><b>Ustekinumab, guselkumab, risankizumab</b>All three link to IL12B and IL23A, the IL-23 pathway. Together they hold 3 of the 8 slots, so the list contains fewer independent leads than it appears to.</div>
+    <div><b>Their probabilities fall 55%</b>From 0.378 to 0.170, because colitis and Crohn's disease already list them. Etanercept (0.365 raw, 0.246 adjusted) moves to the top.</div>
+    <div><b>Only 1 of 8 has a physics score</b>Aspirin scores 0.71. The other seven are antibodies or proteins, which the small-molecule tools cannot assess, and the screen says so.</div>
   </div>
-  <p class="narrow">What to take from it: the ranking is not eight independent guesses. Several top drugs are one idea counted more than once, and the system says so and discounts it. A reader who sees only the ranked list would think there are five good leads; the graph shows closer to two (IL-23 blockers, TNF and IL-1 blockers). Aspirin (physics score 0.71) is the only one of the eight a small-molecule screen can judge. The other seven are biologics and are marked not assessable.</p>
 </div></section>
 
 <section id="flow3d"><div class="wrap">
-  <h2>The interface, laid out as a flow</h2>
-  <p class="narrow">Each card is a real screenshot. Arrows run in the order a question travels: the plain-language answer, then the Workbench with evidence, then the uncertainty tiles, then the physics screen. The cards float in 3D and settle by force; drag to orbit, click a card to bring it forward.</p>
-  <div id="g4" class="gbox" style="height:560px"></div>
+  <h2>Four screens, each answering one question</h2>
+  <div id="g4" class="gbox" style="height:520px"></div>
+  <figcaption style="font-size:14.5px;color:var(--text-light);margin-top:8px"><b>The interface as a path.</b> Screenshots are real; drag to rotate, click one to bring it forward.</figcaption>
+  <table>
+    <tr><th>screen</th><th>question it answers</th><th>example from the screenshots</th></tr>
+    <tr><td>Answer</td><td>Which drugs, in plain language?</td><td>12 hypotheses for Alzheimer disease, metformin first at 38%</td></tr>
+    <tr><td>Workbench</td><td>Why this drug, from which evidence?</td><td>Melatonin: dis_transfer is the strongest channel at 2.7, then txgnn at 2.0</td></tr>
+    <tr><td>Uncertainty tiles</td><td>Is the ranking discriminating at all?</td><td>152 of 200 candidates share the probability mass, entropy 0.967, so every number is discounted</td></tr>
+    <tr><td>Physics</td><td>Can the molecule do the job?</td><td>Melatonin 0.78, tools partly disagree (disagreement 0.31)</td></tr>
+  </table>
 </div></section>
+
 <section id="system"><div class="wrap">
-  <h2>The system in one figure</h2>
+  <h2>Five stages between the question and the decision</h2>
   <figure><img class="shot" src="img/figure1-system.svg" alt="Figure 1: system from question to decision">
   <figcaption><b>Figure 1.</b> Retrieval uses 26 fixed read-only Cypher templates, so the language model never writes a query. Seventeen evidence channels feed a 24-feature model; calibration, conformal sets and 8 confounder tests follow; then 9 physics tools; then a decision with the graph edges behind each claim.</figcaption></figure>
 </div></section>
 <section id="questions"><div class="wrap">
-  <h2>Ten questions a sceptical scientist should ask</h2>
-  <p class="narrow">These are the objections we would raise against this system. Each answer is a measured number from the repository, and several are not flattering.</p>
+  <h2>Ten objections, with measured answers</h2>
+  <p class="narrow">Each answer cites a number from the repository. Several are unfavourable.</p>
   <div class="qa">
   <details open><summary>1. Does the ranking predict which drugs actually work?</summary><p><b>No.</b> We tested it on repoDB, which lists 6,677 approved and 4,123 genuinely failed drug–indication pairs. Among pairs the graph already calls indications, the composite separates approved from failed at AUROC <b>0.496</b>, which is chance. It ranks <i>trial-worthiness</i>: which pairs a research programme would plausibly test. The label it is calibrated against is "resembles a recorded indication", not clinical success.</p></details>
   <details><summary>2. Isn't 0.28 average precision just popularity? Famous drugs are indicated for everything.</summary><p>A popularity-only prior reaches AP 0.078 and AUROC 0.941, which is why AUROC is not the headline. The composite gets 3.5 times that AP. But the popularity prior is also <i>inverted</i> on the approved-versus-failed test (AUROC 0.296: blockbusters are trialled for everything and fail often). The degree prior is therefore a feature handed to the model and a confounder flagged per candidate, never something we z-score away.</p></details>
@@ -130,7 +152,7 @@ body.tw{font-size:17px;font-weight:400;line-height:1.65;background:var(--bg);col
 </div></section>
 <section id="uq"><div class="wrap">
   <span class="tag t1">Cornerstone 1</span>
-  <h2>Uncertainty quantification you can audit</h2>
+  <h2>Predicted probabilities match observed rates, and coverage holds at 0.89 to 0.91</h2>
   <p class="narrow">Most repurposing systems output a score. This one outputs a probability, then shows evidence that it is one.</p>
   <figure>
     <img class="shot" src="img/figure2-uncertainty.png" alt="Figure 2: conformal coverage against target, coverage by difficulty band, physics tool vote weights">
@@ -158,7 +180,7 @@ body.tw{font-size:17px;font-weight:400;line-height:1.65;background:var(--bg);col
 </div></section>
 <section id="physics"><div class="wrap">
   <span class="tag t2">Cornerstone 2</span>
-  <h2>Physics calibration, as the last stage</h2>
+  <h2>The physics screen is weaker than published models, and it says so</h2>
   <p class="narrow">Graph evidence says a drug is connected to a disease. It cannot say whether the molecule can reach the target tissue, avoids the hERG channel, or carries a reactive group. Nine independent checks run on every candidate, each against an absolute criterion with no graph evidence and no reference ranking in any number.</p>
   <div class="scroll"><table>
     <tr><th>tool</th><th>asks</th><th>held-out check</th></tr>
@@ -182,7 +204,7 @@ body.tw{font-size:17px;font-weight:400;line-height:1.65;background:var(--bg);col
   </div>
 </div></section>
 <section id="toolbox"><div class="wrap">
-  <h2>The toolbox</h2>
+  <h2>What runs on every candidate</h2>
   <p class="narrow">Everything the system computes, with the question each part answers. Adding a channel, filter or physics tool is a single function in the code.</p>
 
   <h3>17 evidence channels</h3>
@@ -241,7 +263,7 @@ body.tw{font-size:17px;font-weight:400;line-height:1.65;background:var(--bg);col
   <p class="narrow">Answer, Workbench (candidates, 2D and WebGL 3D subgraph, evidence, provenance) and Physics views. Programmatic access: <code>/api/ask</code>, <code>/api/candidates</code>, <code>/api/physics</code>, <code>/api/uncertainty</code>, <code>/api/similar</code>, <code>/api/protein</code>, <code>/api/align</code>, <code>/api/binding_sites</code>, <code>/api/depict</code>, <code>/api/compare_structures</code>, <code>/api/corroborate</code>, <code>/api/literature</code>, <code>/api/subgraph</code> and a validated read-only <code>/api/cypher</code>.</p>
 </div></section>
 <section id="layers"><div class="wrap">
-  <h2>Knowledge graph layers</h2>
+  <h2>Five graphs joined on identifiers, with 13.7% overlap in binding edges</h2>
   <p class="narrow">Independently curated graphs are merged only on shared identifiers or controlled vocabulary, never free-text names. The payoff is independence, not accuracy: Hetionet's binding edges overlap OptimusKG's by only 13.7%, which gave the single-source flag something real to check against.</p>
   <div class="scroll"><table>
     <tr><th>layer</th><th>adds</th><th>licence</th></tr>
@@ -256,7 +278,7 @@ body.tw{font-size:17px;font-weight:400;line-height:1.65;background:var(--bg);col
   <p class="narrow">Literature is deliberately not a model feature. A pair already recorded as an indication is already in PubMed, so co-occurrence would leak the label. It corroborates a prediction the model made without it.</p>
 </div></section>
 <section id="results"><div class="wrap">
-  <h2>Results, including the ones that do not flatter us</h2>
+  <h2>Results, including the failures</h2>
   <p class="narrow">Everything is measured by ranking all 14,920 drugs for each held-out disease, where chance is the base rate (about 1 in 400). Read average precision (AP), not AUROC: at this base rate a popularity-only prior scores AUROC 0.941.</p>
 
   <h3>Three evaluation regimes</h3>
@@ -274,9 +296,9 @@ body.tw{font-size:17px;font-weight:400;line-height:1.65;background:var(--bg);col
   <div class="callout neg"><b>The composite ranks trial-worthiness, not efficacy.</b> On repoDB, which includes 4,123 genuinely failed drug–indication pairs, the composite cannot separate approved from failed pairs among pairs the graph already calls indications: AUROC <b>0.496</b>, which is chance. The popularity prior is inverted (0.296), and the physics screen is the only signal above chance (0.563). Two other numbers in that probe looked like successes and were circular, so they are not reported as results.</div>
   <p class="narrow">Other published baselines are not directly comparable: the multiscale interactome paper reports a mean AP of 0.091 on 1,661 drugs with a different graph and holds out drugs rather than diseases. TxGNN's published 0.913 uses one sampled negative per positive, where chance is about 0.5.</p>
 </div></section>
-<section id="capabilities"><div class="wrap"><h2>Capabilities and limits</h2><div class="scroll"><table><tr><th>capability</th><th>what is measured</th><th>limit</th></tr><tr><td>Rank all 14,920 drugs for a disease with a calibrated probability</td><td>Yes. Disease split AP 0.172 (80/10/10), 2.4x the popularity prior</td><td>Ranks trial-worthiness, not efficacy (repoDB approved vs failed AUROC 0.496)</td></tr><tr><td>Calibration (ECE)</td><td>Yes: ECE 0.00024 on the 80/10/10 test diseases</td><td>Calibrated to the recorded-indication label; unknown pairs are treated as negatives</td></tr><tr><td>Conformal coverage at a 0.90 target</td><td>0.908 (900/200/200), 0.890 (80/10/10)</td><td>0.808 under the time split: the guarantee needs exchangeability and a time shift breaks it</td></tr><tr><td>Propose indications for a drug with no history (cold start)</td><td>Partly: history-free logistic AP 0.163, median rank 200</td><td>Four variants tried on one test fold, so optimistic; the ensemble collapses to chance (AP 0.0005); does not beat the gene_direct channel on AP</td></tr><tr><td>Physical plausibility screen</td><td>Yes, 9 tools; BBB balanced accuracy 0.727 (B3DB, 7,805)</td><td>Weaker than published ML (0.85-0.91 AUROC); hERG 0.628; descriptors near chance; no docking or binding free energy</td></tr><tr><td>Biologics and drugs without a structure</td><td>Ranked by graph evidence</td><td>Marked not assessable by the physics tools; SMILES covers 67.8% of drugs</td></tr></table></div></div></section>
+<section id="capabilities"><div class="wrap"><h2>What it can and cannot do</h2><div class="scroll"><table><tr><th>capability</th><th>what is measured</th><th>limit</th></tr><tr><td>Rank all 14,920 drugs for a disease with a calibrated probability</td><td>Yes. Disease split AP 0.172 (80/10/10), 2.4x the popularity prior</td><td>Ranks trial-worthiness, not efficacy (repoDB approved vs failed AUROC 0.496)</td></tr><tr><td>Calibration (ECE)</td><td>Yes: ECE 0.00024 on the 80/10/10 test diseases</td><td>Calibrated to the recorded-indication label; unknown pairs are treated as negatives</td></tr><tr><td>Conformal coverage at a 0.90 target</td><td>0.908 (900/200/200), 0.890 (80/10/10)</td><td>0.808 under the time split: the guarantee needs exchangeability and a time shift breaks it</td></tr><tr><td>Propose indications for a drug with no history (cold start)</td><td>Partly: history-free logistic AP 0.163, median rank 200</td><td>Four variants tried on one test fold, so optimistic; the ensemble collapses to chance (AP 0.0005); does not beat the gene_direct channel on AP</td></tr><tr><td>Physical plausibility screen</td><td>Yes, 9 tools; BBB balanced accuracy 0.727 (B3DB, 7,805)</td><td>Weaker than published ML (0.85-0.91 AUROC); hERG 0.628; descriptors near chance; no docking or binding free energy</td></tr><tr><td>Biologics and drugs without a structure</td><td>Ranked by graph evidence</td><td>Marked not assessable by the physics tools; SMILES covers 67.8% of drugs</td></tr></table></div></div></section>
 <section id="run"><div class="wrap">
-  <h2>Run it yourself</h2>
+  <h2>Run it on your own GPU</h2>
   <p class="narrow">You need a Linux machine with an NVIDIA GPU (8 GB free VRAM or more), Docker, Python 3.12, CUDA, git and cmake, and about 25 GB of disk. The datasets are in the repository; the bootstrap script re-downloads any that are missing.</p>
 <pre>git clone https://github.com/mhtjsh/therapeutic-workbench.git
 cd therapeutic-workbench
