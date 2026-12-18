@@ -73,7 +73,7 @@ details p{margin:0 0 16px;font-size:16px}
 <body>
 <nav><div class="wrap">
   <b>Therapeutic Workbench</b>
-  <a href="#system">System</a><a href="#questions">Hard questions</a><a href="#uq">Uncertainty</a><a href="#physics">Physics</a><a href="#toolbox">Toolbox</a><a href="#results">Results</a><a href="#run">Run it</a>
+  <a href="#system">System</a><a href="#graph3d">3D graph</a><a href="#questions">Hard questions</a><a href="#uq">Uncertainty</a><a href="#physics">Physics</a><a href="#toolbox">Toolbox</a><a href="#results">Results</a><a href="#run">Run it</a>
   <span class="sp"></span>
   <a href="https://github.com/mhtjsh/therapeutic-workbench">GitHub</a>
 </div></nav>
@@ -84,7 +84,7 @@ details p{margin:0 0 16px;font-size:16px}
   <p class="lead">It ranks all 14,920 drugs for a disease from five merged knowledge graphs, attaches a calibrated probability and a conformal set to every candidate, then checks each molecule against physical chemistry that is allowed to disagree. This page is the scientific case, including every place it fails.</p>
   <div class="btns">
     <a class="btn p" href="https://github.com/mhtjsh/therapeutic-workbench">View on GitHub</a>
-    <a class="btn" href="https://github.com/mhtjsh/therapeutic-workbench/blob/main/docs/TECHNICAL_REPORT.md">Technical report</a>
+    
     <a class="btn" href="#run">Run it yourself</a>
   </div>
   <img class="shot" src="img/workbench-rich.png" alt="Workbench ranking drugs for inflammatory bowel disease, with a 121-node knowledge subgraph and a traced claim">
@@ -106,6 +106,12 @@ details p{margin:0 0 16px;font-size:16px}
   </div>
 </div></section>
 
+<section id="graph3d"><div class="wrap">
+  <h2>The system as a graph you can turn</h2>
+  <p class="narrow">Every node is a component; edges are data flowing between them. Drag to orbit, scroll to zoom, hover a node for its name, click to centre it. Orange is cornerstone 1 (uncertainty), blue is cornerstone 2 (physics), teal is evidence, grey is retrieval and output.</p>
+  <div id="g3" style="height:560px;border:1px solid var(--rule);border-radius:14px;background:var(--card);overflow:hidden;position:relative"></div>
+  <p id="g3msg" style="font-size:14px;color:var(--mute)"></p>
+</div></section>
 <section id="questions"><div class="wrap">
   <h2>Ten questions a sceptical scientist should ask</h2>
   <p class="narrow">These are the objections we would raise against this system. Each answer is a measured number from the repository, and several are not flattering.</p>
@@ -301,5 +307,30 @@ scripts/serve_all.sh          # http://127.0.0.1:8765</pre>
 
 <footer><div class="wrap">Therapeutic Workbench · code under the <a href="https://github.com/mhtjsh/therapeutic-workbench/blob/main/LICENSE">MIT licence</a> · <a href="../">mhtjsh.github.io</a></div></footer>
 
+<script src="https://unpkg.com/3d-force-graph@1.73.4/dist/3d-force-graph.min.js"></script>
+<script>
+(function(){
+var C={e:'#2EA38F',r:'#5B6A6E',u:'#E4572E',p:'#2F6FA8',o:'#5FA35A'};
+var N=[['q','Question','r'],['nlu','NLU + entity linker','r'],['cy','26 Cypher templates','r'],['eng','17-channel engine','r'],
+['optimus','OptimusKG','e'],['prime','PrimeKG','e'],['het','Hetionet','e'],['string','STRING','e'],['uni','UniProt','e'],['lit','PubMed / CT.gov','e'],['tx','TxGNN','e'],
+['iso','Isotonic calibration','u'],['conf','Conformal sets','u'],['conf8','8 confounder tests','u'],['diff','Diffuse-ranking discount','u'],['pol','Decision policy','u'],
+['desc','descriptors','p'],['ion','ionization / BBB','p'],['herg','hERG','p'],['tox','toxicophore','p'],['clr','clearance','p'],['chemo','chemotype','p'],['env','property envelope','p'],['chembl','ChEMBL binding','p'],['struct','structure','p'],['adj','Adjudication','p'],
+['out','Decision + provenance','o']];
+var L=[['q','nlu'],['nlu','cy'],['cy','eng'],['optimus','cy'],['prime','eng'],['het','eng'],['string','eng'],['uni','eng'],['tx','eng'],['lit','out'],
+['eng','iso'],['iso','conf'],['conf','conf8'],['conf8','diff'],['diff','pol'],
+['pol','desc'],['pol','ion'],['pol','herg'],['pol','tox'],['pol','clr'],['pol','chemo'],['pol','env'],['pol','chembl'],['pol','struct'],
+['desc','adj'],['ion','adj'],['herg','adj'],['tox','adj'],['clr','adj'],['chemo','adj'],['env','adj'],['chembl','adj'],['struct','adj'],['adj','out']];
+var el=document.getElementById('g3');
+try{
+ var g=ForceGraph3D()(el).width(el.clientWidth).height(560).backgroundColor('rgba(0,0,0,0)')
+  .graphData({nodes:N.map(function(n){return{id:n[0],name:n[1],c:C[n[2]],big:/^(eng|iso|adj|out|pol)$/.test(n[0])}}),links:L.map(function(l){return{source:l[0],target:l[1]}})})
+  .nodeLabel('name').nodeColor('c').nodeVal(function(n){return n.big?12:5}).nodeOpacity(.95)
+  .linkColor(function(){return '#8a979a'}).linkOpacity(.5).linkWidth(1).linkDirectionalParticles(2).linkDirectionalParticleWidth(1.6).linkDirectionalArrowLength(3).linkDirectionalArrowRelPos(1)
+  .onNodeClick(function(n){var d=90,r=1+d/Math.hypot(n.x,n.y,n.z);g.cameraPosition({x:n.x*r,y:n.y*r,z:n.z*r},n,900)});
+ g.cameraPosition({z:380}).cooldownTime(4000).onEngineStop(function(){g.zoomToFit(600,5)});setTimeout(function(){g.zoomToFit(600,5)},2500);
+ window.addEventListener('resize',function(){g.width(el.clientWidth)});
+}catch(e){document.getElementById('g3msg').textContent='3D view needs WebGL; see Figure 1 above for the same system.'}
+})();
+</script>
 </body>
 </html>
