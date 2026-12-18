@@ -1,116 +1,116 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-theme="light">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Therapeutic Workbench — calibrated drug repurposing with a physics layer</title>
-<meta name="description" content="A research workbench that ranks 14,920 drugs for a disease, with calibrated uncertainty and a physical-chemistry verification layer. Open source.">
+<title>Therapeutic Workbench | Mohit Joshi</title>
+<meta name="description" content="Drug repurposing over five merged knowledge graphs, with calibrated probabilities and a physical-chemistry check on every candidate.">
+<link rel="preload" href="../assets/fonts/inter-latin-normal-variable.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../assets/fonts/inter.css?v=1">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+<link rel="stylesheet" href="../assets/css/style.css?v=12">
+<link rel="stylesheet" href="../assets/css/typography.css?v=3">
+<link rel="icon" href="../assets/img/perfect_sign.jpg" type="image/jpeg">
 <style>
-:root{--paper:#FBFAF6;--ink:#1D272A;--mute:#5B6A6E;--rule:#E3E0D6;--card:#fff;--blue:#2F6FA8;--orange:#E4572E;--teal:#2EA38F;--gold:#F2B134;--wash:#F3F1EA;--code:#F0EEE6}
-*{box-sizing:border-box}
-html{scroll-behavior:smooth}
-body{margin:0;background:var(--paper);color:var(--ink);font:17px/1.65 Inter,system-ui,-apple-system,"Segoe UI",Helvetica,Arial,sans-serif;-webkit-font-smoothing:antialiased}
-a{color:var(--blue);text-decoration:none;border-bottom:1px solid color-mix(in srgb,var(--blue) 35%,transparent)}
-a:hover{border-bottom-color:var(--blue)}
-.wrap{max-width:1040px;margin:0 auto;padding:0 20px}
-.narrow{max-width:760px}
-nav{position:sticky;top:0;z-index:10;background:color-mix(in srgb,var(--paper) 92%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--rule)}
-nav .wrap{display:flex;align-items:center;gap:22px;height:54px;overflow-x:auto;white-space:nowrap}
-nav b{font-weight:800;letter-spacing:-.01em}
-nav a{border:0;color:var(--mute);font-size:14.5px}
-nav a:hover{color:var(--ink)}
-nav .sp{flex:1}
-header.hero{padding:72px 0 28px}
-.kicker{font-size:13px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--blue)}
-h1{font-size:clamp(34px,6vw,58px);line-height:1.05;letter-spacing:-.03em;margin:.35em 0 .3em;font-weight:800}
-h1 em{font-style:normal;color:var(--blue)}
-.lead{font-size:clamp(18px,2.2vw,21px);color:var(--mute);max-width:720px;margin:0 0 26px}
-.btns{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:34px}
-.btn{display:inline-block;padding:10px 18px;border-radius:10px;border:1px solid var(--ink);color:var(--ink);font-weight:600;font-size:15px}
-.btn.p{background:var(--ink);color:var(--paper)}
-.shot{display:block;width:100%;border-radius:14px;border:1px solid var(--rule);box-shadow:0 18px 50px -24px rgba(0,0,0,.35);background:var(--card)}
-figure{margin:28px 0}
-figcaption{font-size:14.5px;color:var(--mute);margin-top:10px;line-height:1.55}
-figcaption b{color:var(--ink)}
-section{padding:54px 0;border-top:1px solid var(--rule)}
-h2{font-size:clamp(26px,3.6vw,36px);letter-spacing:-.02em;line-height:1.15;margin:0 0 .5em;font-weight:800}
-h3{font-size:20px;margin:1.6em 0 .3em;letter-spacing:-.01em}
-p{margin:.7em 0}
-.tag{display:inline-block;font-size:12px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;padding:3px 10px;border-radius:99px;margin-bottom:8px}
-.t1{background:color-mix(in srgb,var(--orange) 15%,transparent);color:var(--orange)}
-.t2{background:color-mix(in srgb,var(--blue) 15%,transparent);color:var(--blue)}
-.grid2{display:grid;grid-template-columns:1fr 1fr;gap:18px}
-.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
-@media(max-width:760px){.grid2,.grid3{grid-template-columns:1fr}}
-.card{background:var(--card);border:1px solid var(--rule);border-radius:14px;padding:18px 20px}
-.card h4{margin:0 0 6px;font-size:16px}
-.card p{margin:0;font-size:15px;color:var(--mute)}
-.num{font-size:34px;font-weight:800;letter-spacing:-.02em;line-height:1.1}
-.num small{display:block;font-size:13px;font-weight:500;color:var(--mute);letter-spacing:0;margin-top:4px}
-table{border-collapse:collapse;width:100%;font-size:15px;margin:16px 0}
-th,td{text-align:left;padding:9px 12px;border-bottom:1px solid var(--rule);vertical-align:top}
-th{font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--mute)}
-td.n,th.n{text-align:right;font-variant-numeric:tabular-nums}
-tr.hl td{background:color-mix(in srgb,var(--blue) 8%,transparent);font-weight:600}
-.scroll{overflow-x:auto}
-code,pre{font:14px/1.5 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;background:var(--code);border-radius:6px}
-code{padding:1px 6px}
-pre{padding:14px 16px;overflow-x:auto;border:1px solid var(--rule)}
-.callout{border-left:4px solid var(--gold);background:color-mix(in srgb,var(--gold) 12%,transparent);padding:14px 18px;border-radius:0 10px 10px 0;margin:22px 0;font-size:16px}
-.callout.neg{border-color:var(--orange);background:color-mix(in srgb,var(--orange) 10%,transparent)}
-ul.tight{padding-left:1.2em}ul.tight li{margin:.35em 0}
-footer{padding:40px 0 70px;border-top:1px solid var(--rule);color:var(--mute);font-size:14.5px}
-details{background:var(--card);border:1px solid var(--rule);border-radius:12px;padding:0 18px;margin:10px 0}
-summary{cursor:pointer;font-weight:700;padding:14px 0;list-style:none;font-size:17px}
-summary::-webkit-details-marker{display:none}
-summary::after{content:"+";float:right;color:var(--mute);font-weight:400}
-details[open] summary::after{content:"\2212"}
-details p{margin:0 0 16px;font-size:16px}
-.pair{display:grid;grid-template-columns:1fr 1fr;gap:14px}
-@media(max-width:760px){.pair{grid-template-columns:1fr}}
+:root{--blue:#2F6FA8;--orange:#E4572E;--teal:#2EA38F;--gold:#F2B134;--green:#5FA35A;--wash:#f6f6f4;--code:#f3f3f1}
+html[data-theme="dark"]{--blue:#6FA8DC;--orange:#F07A55;--teal:#4CC2AE;--wash:#262b30;--code:#2a3036}
+body.tw{font-size:17px;font-weight:400;line-height:1.65;background:var(--bg);color:var(--text)}
+.tw .wrap{max-width:1040px;margin:0 auto;padding:0 20px}
+.tw .narrow{max-width:760px}
+.tw a{color:var(--link-color)}
+.tw header.hero{padding:96px 0 24px}
+.tw .kicker{font-size:13px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--blue)}
+.tw h1{font-size:clamp(32px,5.4vw,52px);line-height:1.08;letter-spacing:-.03em;margin:.35em 0 .3em;font-weight:800}
+.tw h1 em{font-style:normal;color:var(--blue)}
+.tw .lead{font-size:clamp(17px,2vw,20px);color:var(--text-light);max-width:740px;margin:0 0 22px}
+.tw .btns{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:30px}
+.tw .btn{display:inline-block;padding:9px 16px;border-radius:8px;border:1px solid var(--divider);color:var(--text);font-weight:600;font-size:15px;text-decoration:none}
+.tw .btn.p{background:var(--text);color:var(--bg);border-color:var(--text)}
+.tw .shot{display:block;width:100%;border-radius:10px;border:1px solid var(--divider);background:var(--surface)}
+.tw figure{margin:24px 0}
+.tw figcaption{font-size:14.5px;color:var(--text-light);margin-top:8px;line-height:1.55}
+.tw figcaption b{color:var(--text)}
+.tw section{padding:48px 0;border-top:1px solid var(--divider);scroll-margin-top:70px}
+.tw h2{font-size:clamp(25px,3.4vw,34px);letter-spacing:-.02em;line-height:1.15;margin:0 0 .5em;font-weight:800;color:var(--text)}
+.tw h3{font-size:19px;margin:1.6em 0 .3em;letter-spacing:-.01em;color:var(--text)}
+.tw p{margin:.7em 0;color:var(--text)}
+.tw .tag{display:inline-block;font-size:12px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;padding:3px 10px;border-radius:99px;margin-bottom:8px}
+.tw .t1{background:color-mix(in srgb,var(--orange) 16%,transparent);color:var(--orange)}
+.tw .t2{background:color-mix(in srgb,var(--blue) 16%,transparent);color:var(--blue)}
+.tw .grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.tw .pair{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+@media(max-width:760px){.tw .grid3,.tw .pair{grid-template-columns:1fr}}
+.tw .card{background:var(--surface);border:1px solid var(--divider);border-radius:10px;padding:16px 18px}
+.tw .card h4{margin:0 0 6px;font-size:16px}
+.tw .card p{margin:0;font-size:15px;color:var(--text-light)}
+.tw .num{font-size:30px;font-weight:800;letter-spacing:-.02em;line-height:1.1}
+.tw .num small{display:block;font-size:13px;font-weight:400;color:var(--text-light);letter-spacing:0;margin-top:4px}
+.tw table{border-collapse:collapse;width:100%;font-size:15px;margin:14px 0}
+.tw th,.tw td{text-align:left;padding:8px 11px;border-bottom:1px solid var(--divider);vertical-align:top}
+.tw th{font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--text-muted)}
+.tw td.n,.tw th.n{text-align:right;font-variant-numeric:tabular-nums}
+.tw tr.hl td{background:color-mix(in srgb,var(--blue) 9%,transparent);font-weight:600}
+.tw .scroll{overflow-x:auto}
+.tw code,.tw pre{font:14px/1.5 var(--font-mono);background:var(--code);border-radius:5px;color:var(--text)}
+.tw code{padding:1px 5px}.tw pre{padding:13px 15px;overflow-x:auto;border:1px solid var(--divider)}
+.tw .callout{border-left:4px solid var(--gold);background:color-mix(in srgb,var(--gold) 13%,transparent);padding:13px 17px;border-radius:0 8px 8px 0;margin:20px 0;font-size:16px}
+.tw .callout.neg{border-color:var(--orange);background:color-mix(in srgb,var(--orange) 11%,transparent)}
+.tw ul.tight{padding-left:1.2em}.tw ul.tight li{margin:.35em 0}
+.tw details{background:var(--surface);border:1px solid var(--divider);border-radius:10px;padding:0 17px;margin:9px 0}
+.tw summary{cursor:pointer;font-weight:700;padding:13px 0;list-style:none;font-size:16.5px}
+.tw summary::-webkit-details-marker{display:none}
+.tw summary::after{content:"+";float:right;color:var(--text-muted);font-weight:400}
+.tw details[open] summary::after{content:"\2212"}
+.tw details p{margin:0 0 14px;font-size:16px}
+.tw .gbox{height:600px;border:1px solid var(--divider);border-radius:10px;background:var(--surface);overflow:hidden;position:relative}
+.tw .legend{display:flex;flex-wrap:wrap;gap:14px;font-size:13.5px;color:var(--text-light);margin:10px 0}
+.tw .legend i{display:inline-block;width:11px;height:11px;border-radius:50%;margin-right:5px;vertical-align:-1px}
+.tw .read{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:14px}
+@media(max-width:760px){.tw .read{grid-template-columns:1fr}}
+.tw .read div{border-top:3px solid var(--blue);padding-top:8px;font-size:15px}
+.tw .read b{display:block;margin-bottom:2px}
+.tw footer{padding:34px 0 60px;border-top:1px solid var(--divider);color:var(--text-muted);font-size:14.5px}
 </style>
 </head>
-<body>
-<nav><div class="wrap">
-  <b>Therapeutic Workbench</b>
-  <a href="#system">System</a><a href="#graph3d">3D graph</a><a href="#questions">Hard questions</a><a href="#uq">Uncertainty</a><a href="#physics">Physics</a><a href="#toolbox">Toolbox</a><a href="#results">Results</a><a href="#run">Run it</a>
-  <span class="sp"></span>
-  <a href="https://github.com/mhtjsh/therapeutic-workbench">GitHub</a>
+<body class="tw">
+<nav class="navbar"><div class="nav-container">
+  <a href="../" class="nav-brand" aria-label="Mohit Joshi home"><span class="brand-mark"><img src="../assets/img/perfect_sign.png" alt="" class="brand-emblem"><span class="brand-label">Home</span></span></a>
+  <div class="nav-group"><ul class="nav-menu" id="navMenu">
+    <li><a href="../#about">About</a></li><li><a href="../#research" class="active">Research</a></li><li><a href="../technical/">Technical Writeups</a></li><li><a href="../#teaching">Teaching</a></li><li><a href="../#courses">Courses</a></li>
+  </ul><div class="nav-right"><button id="light-toggle" aria-label="Toggle theme"><i class="fa-solid fa-moon"></i></button></div></div>
 </div></nav>
-
 <header class="hero"><div class="wrap">
-  <div class="kicker">Open-source research workbench</div>
-  <h1>A drug-repurposing system built to be <em>argued with</em>.</h1>
-  <p class="lead">It ranks all 14,920 drugs for a disease from five merged knowledge graphs, attaches a calibrated probability and a conformal set to every candidate, then checks each molecule against physical chemistry that is allowed to disagree. This page is the scientific case, including every place it fails.</p>
-  <div class="btns">
-    <a class="btn p" href="https://github.com/mhtjsh/therapeutic-workbench">View on GitHub</a>
-    
-    <a class="btn" href="#run">Run it yourself</a>
-  </div>
-  <img class="shot" src="img/workbench-rich.png" alt="Workbench ranking drugs for inflammatory bowel disease, with a 121-node knowledge subgraph and a traced claim">
-  <p style="font-size:14.5px;color:var(--mute);margin-top:10px">Ranking drugs for inflammatory bowel disease. Left: candidates with calibrated probability and flags. Centre: a 121-node subgraph with one claim traced in pink. Right: the confounders that cut ustekinumab's probability from 37.8% to 17.0%, and the channels behind it.</p>
-  <p style="font-size:14px;color:var(--mute)"><b>Candidates are computational hypotheses, never clinical advice.</b> A calibrated probability here means the pair resembles a recorded indication, not that the drug will work in patients.</p>
+  <div class="kicker">Therapeutic Workbench &middot; open source</div>
+  <h1>Which drug for which disease, and <em>how much should you believe it</em>?</h1>
+  <p class="lead">The system ranks 14,920 drugs for a disease using five merged knowledge graphs, attaches a probability and a coverage set to each one, and then checks every molecule against physical chemistry. On the strictest test (new diseases the network never saw) the median true indication lands at rank 166 of 14,920; ranking by popularity alone gives 550.</p>
+  <div class="btns"><a class="btn p" href="https://github.com/mhtjsh/therapeutic-workbench">GitHub</a><a class="btn" href="#graph3d">See a real result</a><a class="btn" href="#run">Run it</a></div>
+  <img class="shot" src="img/workbench-rich.png" alt="Workbench ranking drugs for inflammatory bowel disease">
+  <p style="font-size:14.5px;color:var(--text-light);margin-top:8px">The Workbench for inflammatory bowel disease: ranked candidates (left), the 121-node evidence subgraph with one claim traced in pink (centre), the flags that cut ustekinumab from 37.8% to 17.0% (right).</p>
+  <p style="font-size:14px;color:var(--text-muted)">Computational hypotheses only, not clinical advice. A high probability means the pair looks like a recorded indication, not that the drug works in patients.</p>
 </div></header>
-
-<section id="system"><div class="wrap">
-  <h2>The whole system in one figure</h2>
-  <p class="narrow">Retrieval over a knowledge graph is the base layer, and it is not new: OptimusKG, KG-RAG and text-to-Cypher systems precede it. The product is what happens after retrieval. A ranking is only useful if you can tell how much to trust each number, and a graph-only ranking can propose a molecule that cannot physically do the job.</p>
-  <figure>
-    <img class="shot" src="img/figure1-system.svg" alt="Figure 1: the system from question to decision">
-    <figcaption><b>Figure 1.</b> A question is resolved against independent knowledge graphs by typed, read-only queries, then scored by 17 evidence channels. The two cornerstones come after: calibrated uncertainty (isotonic calibration, conformal sets, confounder screens, a diffuse-ranking discount), then nine physical checks that may disagree with the ranker. The output is a decision with its provenance.</figcaption>
-  </figure>
-  <div class="grid3">
-    <div class="card"><h4>Precise retrieval</h4><p>A deterministic language layer runs first. The LLM only extracts entity spans. 26 typed, read-only Cypher templates fetch the evidence. Free-form text-to-Cypher is not on the main path.</p></div>
-    <div class="card"><h4>Evidence that accretes</h4><p>Independent graphs are joined on shared identifiers only. Agreement between independent sources counts as corroboration; a single-source claim is flagged as one.</p></div>
-    <div class="card"><h4>Provenance everywhere</h4><p>Every claim traces to the exact graph edges, papers or trials behind it, with a strict precedence: curated, registry, literature, derived, model.</p></div>
+<section id="graph3d"><div class="wrap">
+  <h2>One real result, as a graph you can turn</h2>
+  <p class="narrow">This is the actual output for inflammatory bowel disease, not a diagram of the software. The orange node is the disease. Each blue sphere is one of the top 8 ranked drugs; its size is the calibrated probability after penalties. Each teal sphere is a gene that drug targets and that is linked to the disease. Drag to orbit, scroll to zoom, click a node to centre it.</p>
+  <div class="legend"><span><i style="background:#E4572E"></i>disease</span><span><i style="background:#2F6FA8"></i>drug (size = adjusted probability)</span><span><i style="background:#2EA38F"></i>shared target gene</span><span><i style="background:#c0392b"></i>drug with an ontology-leak flag</span></div>
+  <div id="g3" class="gbox"></div>
+  <p id="g3msg" style="font-size:14px;color:var(--text-muted)"></p>
+  <div class="read">
+    <div><b>1. Two genes join three drugs.</b>IL12B and IL23A each connect ustekinumab, guselkumab and risankizumab. They are the same mechanism, the IL-23 pathway, found without being told.</div>
+    <div><b>2. The red ones lose trust.</b>Those three each carry an ontology-leak flag: a parent disease (colitis, Crohn's) already lists them. Their probability falls from 0.378 to 0.170, a cut of 55%.</div>
+    <div><b>3. Etanercept stays higher.</b>It scores 0.365 raw and 0.246 adjusted. Its only flags are a single source and one comorbid disease (psoriasis), a smaller penalty, so it ranks first after adjustment.</div>
   </div>
+  <p class="narrow">What to take from it: the ranking is not eight independent guesses. Several top drugs are one idea counted more than once, and the system says so and discounts it. A reader who sees only the ranked list would think there are five good leads; the graph shows closer to two (IL-23 blockers, TNF and IL-1 blockers). Aspirin (physics score 0.71) is the only one of the eight a small-molecule screen can judge. The other seven are biologics and are marked not assessable.</p>
 </div></section>
 
-<section id="graph3d"><div class="wrap">
-  <h2>The system as a graph you can turn</h2>
-  <p class="narrow">Every node is a component; edges are data flowing between them. Drag to orbit, scroll to zoom, hover a node for its name, click to centre it. Orange is cornerstone 1 (uncertainty), blue is cornerstone 2 (physics), teal is evidence, grey is retrieval and output.</p>
-  <div id="g3" style="height:560px;border:1px solid var(--rule);border-radius:14px;background:var(--card);overflow:hidden;position:relative"></div>
-  <p id="g3msg" style="font-size:14px;color:var(--mute)"></p>
+<section id="flow3d"><div class="wrap">
+  <h2>The interface, laid out as a flow</h2>
+  <p class="narrow">Each card is a real screenshot. Arrows run in the order a question travels: the plain-language answer, then the Workbench with evidence, then the uncertainty tiles, then the physics screen. The cards float in 3D and settle by force; drag to orbit, click a card to bring it forward.</p>
+  <div id="g4" class="gbox" style="height:560px"></div>
+</div></section>
+<section id="system"><div class="wrap">
+  <h2>The system in one figure</h2>
+  <figure><img class="shot" src="img/figure1-system.svg" alt="Figure 1: system from question to decision">
+  <figcaption><b>Figure 1.</b> Retrieval uses 26 fixed read-only Cypher templates, so the language model never writes a query. Seventeen evidence channels feed a 24-feature model; calibration, conformal sets and 8 confounder tests follow; then 9 physics tools; then a decision with the graph edges behind each claim.</figcaption></figure>
 </div></section>
 <section id="questions"><div class="wrap">
   <h2>Ten questions a sceptical scientist should ask</h2>
@@ -128,7 +128,6 @@ details p{margin:0 0 16px;font-size:16px}
   <details><summary>10. What is actually new?</summary><p>Not retrieval, not conformal prediction for repurposing. The narrower claim: isotonic-calibrated probabilities with a reported ECE, label-conditional conformal sets, per-prediction confounder flags and a physics layer with per-tool limits, evaluated by full ranking of every drug instead of sampled negatives. We found no published repurposing system that reports ECE.</p></details>
   </div>
 </div></section>
-
 <section id="uq"><div class="wrap">
   <span class="tag t1">Cornerstone 1</span>
   <h2>Uncertainty quantification you can audit</h2>
@@ -157,7 +156,6 @@ details p{margin:0 0 16px;font-size:16px}
   <h3>Eight confounder tests</h3>
   <p class="narrow">A knowledge graph can fool a model in specific ways. Each candidate is tested for: <code>degree_prior</code> (explained by popularity alone), <code>ontology_leak</code> (a parent or child disease already lists it), <code>comorbidity</code> (one similar disease carries all the evidence), <code>hub_gene</code>, <code>single_channel</code>, <code>single_source</code>, <code>adr_conflict</code> and <code>contraindicated</code>. Flags are shown, and each multiplies into the trust factor.</p>
 </div></section>
-
 <section id="physics"><div class="wrap">
   <span class="tag t2">Cornerstone 2</span>
   <h2>Physics calibration, as the last stage</h2>
@@ -183,7 +181,6 @@ details p{margin:0 0 16px;font-size:16px}
     <figure style="margin:0"><img class="shot" src="img/physics-detail2-light.png" alt="Per-tool verdicts with measured accuracy and limits"><figcaption>Every tool shows its measured accuracy and what it cannot see.</figcaption></figure>
   </div>
 </div></section>
-
 <section id="toolbox"><div class="wrap">
   <h2>The toolbox</h2>
   <p class="narrow">Everything the system computes, with the question each part answers. Adding a channel, filter or physics tool is a single function in the code.</p>
@@ -243,7 +240,6 @@ details p{margin:0 0 16px;font-size:16px}
   <h3>Interface and API</h3>
   <p class="narrow">Answer, Workbench (candidates, 2D and WebGL 3D subgraph, evidence, provenance) and Physics views. Programmatic access: <code>/api/ask</code>, <code>/api/candidates</code>, <code>/api/physics</code>, <code>/api/uncertainty</code>, <code>/api/similar</code>, <code>/api/protein</code>, <code>/api/align</code>, <code>/api/binding_sites</code>, <code>/api/depict</code>, <code>/api/compare_structures</code>, <code>/api/corroborate</code>, <code>/api/literature</code>, <code>/api/subgraph</code> and a validated read-only <code>/api/cypher</code>.</p>
 </div></section>
-
 <section id="layers"><div class="wrap">
   <h2>Knowledge graph layers</h2>
   <p class="narrow">Independently curated graphs are merged only on shared identifiers or controlled vocabulary, never free-text names. The payoff is independence, not accuracy: Hetionet's binding edges overlap OptimusKG's by only 13.7%, which gave the single-source flag something real to check against.</p>
@@ -259,7 +255,6 @@ details p{margin:0 0 16px;font-size:16px}
   </table></div>
   <p class="narrow">Literature is deliberately not a model feature. A pair already recorded as an indication is already in PubMed, so co-occurrence would leak the label. It corroborates a prediction the model made without it.</p>
 </div></section>
-
 <section id="results"><div class="wrap">
   <h2>Results, including the ones that do not flatter us</h2>
   <p class="narrow">Everything is measured by ranking all 14,920 drugs for each held-out disease, where chance is the base rate (about 1 in 400). Read average precision (AP), not AUROC: at this base rate a popularity-only prior scores AUROC 0.941.</p>
@@ -279,7 +274,6 @@ details p{margin:0 0 16px;font-size:16px}
   <div class="callout neg"><b>The composite ranks trial-worthiness, not efficacy.</b> On repoDB, which includes 4,123 genuinely failed drug–indication pairs, the composite cannot separate approved from failed pairs among pairs the graph already calls indications: AUROC <b>0.496</b>, which is chance. The popularity prior is inverted (0.296), and the physics screen is the only signal above chance (0.563). Two other numbers in that probe looked like successes and were circular, so they are not reported as results.</div>
   <p class="narrow">Other published baselines are not directly comparable: the multiscale interactome paper reports a mean AP of 0.091 on 1,661 drugs with a different graph and holds out drugs rather than diseases. TxGNN's published 0.913 uses one sampled negative per positive, where chance is about 0.5.</p>
 </div></section>
-
 <section id="capabilities"><div class="wrap"><h2>Capabilities and limits</h2><div class="scroll"><table><tr><th>capability</th><th>what is measured</th><th>limit</th></tr><tr><td>Rank all 14,920 drugs for a disease with a calibrated probability</td><td>Yes. Disease split AP 0.172 (80/10/10), 2.4x the popularity prior</td><td>Ranks trial-worthiness, not efficacy (repoDB approved vs failed AUROC 0.496)</td></tr><tr><td>Calibration (ECE)</td><td>Yes: ECE 0.00024 on the 80/10/10 test diseases</td><td>Calibrated to the recorded-indication label; unknown pairs are treated as negatives</td></tr><tr><td>Conformal coverage at a 0.90 target</td><td>0.908 (900/200/200), 0.890 (80/10/10)</td><td>0.808 under the time split: the guarantee needs exchangeability and a time shift breaks it</td></tr><tr><td>Propose indications for a drug with no history (cold start)</td><td>Partly: history-free logistic AP 0.163, median rank 200</td><td>Four variants tried on one test fold, so optimistic; the ensemble collapses to chance (AP 0.0005); does not beat the gene_direct channel on AP</td></tr><tr><td>Physical plausibility screen</td><td>Yes, 9 tools; BBB balanced accuracy 0.727 (B3DB, 7,805)</td><td>Weaker than published ML (0.85-0.91 AUROC); hERG 0.628; descriptors near chance; no docking or binding free energy</td></tr><tr><td>Biologics and drugs without a structure</td><td>Ranked by graph evidence</td><td>Marked not assessable by the physics tools; SMILES covers 67.8% of drugs</td></tr></table></div></div></section>
 <section id="run"><div class="wrap">
   <h2>Run it yourself</h2>
@@ -294,7 +288,6 @@ scripts/00_bootstrap.sh       # python, node, llama.cpp (pinned), TxGemma GGUF, 
 scripts/serve_all.sh          # http://127.0.0.1:8765</pre>
   <p class="narrow">Eight idempotent steps; each skips work already done. <code>google/txgemma-9b-chat</code> is licence-gated on Hugging Face, so accept its terms with the account behind <code>HF_TOKEN</code> first. Full details are in <a href="https://github.com/mhtjsh/therapeutic-workbench/blob/main/DEPLOY.md">DEPLOY.md</a>.</p>
 </div></section>
-
 <section id="limits"><div class="wrap">
   <h2>Limits and what is claimed</h2>
   <ul class="tight narrow">
@@ -305,33 +298,59 @@ scripts/serve_all.sh          # http://127.0.0.1:8765</pre>
     <li>Anything built on OptimusKG, including the fitted models, is <b>non-commercial, share-alike</b>. Code is MIT. See <a href="https://github.com/mhtjsh/therapeutic-workbench/blob/main/DATA_LICENSES.md">DATA_LICENSES.md</a>.</li>
   </ul>
 </div></section>
-
-<footer><div class="wrap">Therapeutic Workbench · code under the <a href="https://github.com/mhtjsh/therapeutic-workbench/blob/main/LICENSE">MIT licence</a> · <a href="../">mhtjsh.github.io</a></div></footer>
-
+<footer><div class="wrap">Therapeutic Workbench &middot; code under the <a href="https://github.com/mhtjsh/therapeutic-workbench/blob/main/LICENSE">MIT licence</a>; data licences in <a href="https://github.com/mhtjsh/therapeutic-workbench/blob/main/DATA_LICENSES.md">DATA_LICENSES.md</a> &middot; <a href="../">mhtjsh.github.io</a></div></footer>
+<script src="https://unpkg.com/three@0.160.0/build/three.min.js"></script>
+<script src="https://unpkg.com/three-spritetext@1.8.2/dist/three-spritetext.min.js"></script>
 <script src="https://unpkg.com/3d-force-graph@1.73.4/dist/3d-force-graph.min.js"></script>
 <script>
 (function(){
-var C={e:'#2EA38F',r:'#5B6A6E',u:'#E4572E',p:'#2F6FA8',o:'#5FA35A'};
-var N=[['q','Question','r'],['nlu','NLU + entity linker','r'],['cy','26 Cypher templates','r'],['eng','17-channel engine','r'],
-['optimus','OptimusKG','e'],['prime','PrimeKG','e'],['het','Hetionet','e'],['string','STRING','e'],['uni','UniProt','e'],['lit','PubMed / CT.gov','e'],['tx','TxGNN','e'],
-['iso','Isotonic calibration','u'],['conf','Conformal sets','u'],['conf8','8 confounder tests','u'],['diff','Diffuse-ranking discount','u'],['pol','Decision policy','u'],
-['desc','descriptors','p'],['ion','ionization / BBB','p'],['herg','hERG','p'],['tox','toxicophore','p'],['clr','clearance','p'],['chemo','chemotype','p'],['env','property envelope','p'],['chembl','ChEMBL binding','p'],['struct','structure','p'],['adj','Adjudication','p'],
-['out','Decision + provenance','o']];
-var L=[['q','nlu'],['nlu','cy'],['cy','eng'],['optimus','cy'],['prime','eng'],['het','eng'],['string','eng'],['uni','eng'],['tx','eng'],['lit','out'],
-['eng','iso'],['iso','conf'],['conf','conf8'],['conf8','diff'],['diff','pol'],
-['pol','desc'],['pol','ion'],['pol','herg'],['pol','tox'],['pol','clr'],['pol','chemo'],['pol','env'],['pol','chembl'],['pol','struct'],
-['desc','adj'],['ion','adj'],['herg','adj'],['tox','adj'],['clr','adj'],['chemo','adj'],['env','adj'],['chembl','adj'],['struct','adj'],['adj','out']];
-var el=document.getElementById('g3');
-try{
- var g=ForceGraph3D()(el).width(el.clientWidth).height(560).backgroundColor('rgba(0,0,0,0)')
-  .graphData({nodes:N.map(function(n){return{id:n[0],name:n[1],c:C[n[2]],big:/^(eng|iso|adj|out|pol)$/.test(n[0])}}),links:L.map(function(l){return{source:l[0],target:l[1]}})})
-  .nodeLabel('name').nodeColor('c').nodeVal(function(n){return n.big?12:5}).nodeOpacity(.95)
-  .linkColor(function(){return '#8a979a'}).linkOpacity(.5).linkWidth(1).linkDirectionalParticles(2).linkDirectionalParticleWidth(1.6).linkDirectionalArrowLength(3).linkDirectionalArrowRelPos(1)
-  .onNodeClick(function(n){var d=90,r=1+d/Math.hypot(n.x,n.y,n.z);g.cameraPosition({x:n.x*r,y:n.y*r,z:n.z*r},n,900)});
- g.cameraPosition({z:380}).cooldownTime(4000).onEngineStop(function(){g.zoomToFit(600,5)});setTimeout(function(){g.zoomToFit(600,5)},2500);
- window.addEventListener('resize',function(){g.width(el.clientWidth)});
-}catch(e){document.getElementById('g3msg').textContent='3D view needs WebGL; see Figure 1 above for the same system.'}
+var html=document.documentElement,btn=document.getElementById('light-toggle');
+function setT(t){html.setAttribute('data-theme',t);btn.innerHTML=t==='dark'?'<i class="fa-solid fa-sun"></i>':'<i class="fa-solid fa-moon"></i>';try{localStorage.setItem('theme',t)}catch(e){}if(window.__rethemeGraphs)window.__rethemeGraphs()}
+var s=null;try{s=localStorage.getItem('theme')}catch(e){}
+setT(s||(matchMedia('(prefers-color-scheme:dark)').matches?'dark':'light'));
+btn.onclick=function(){setT(html.getAttribute('data-theme')==='dark'?'light':'dark')};
+var gs=[];
+window.__rethemeGraphs=function(){var d=html.getAttribute('data-theme')==='dark';gs.forEach(function(g){g.linkColor(function(){return d?'#8a979a':'#98a3a6'})})};
+function msg(t){var m=document.getElementById('g3msg');if(m)m.textContent=t}
+// ---------- real IBD graph
+fetch('img/ibd-graph.json').then(function(r){return r.json()}).then(function(D){
+ var el=document.getElementById('g3');
+ try{
+  var drugs=D.nodes.filter(function(n){return n.t==='drug'});
+  D.nodes.forEach(function(n){
+   if(n.t==='disease'){n.c='#E4572E';n.v=20}
+   else if(n.t==='drug'){n.c=n.flags.indexOf('ontology_leak')>=0?'#c0392b':'#2F6FA8';n.v=6+n.adj*70}
+   else{n.c='#2EA38F';n.v=3}
+  });
+  var g=ForceGraph3D()(el).width(el.clientWidth).height(600).backgroundColor('rgba(0,0,0,0)')
+   .graphData({nodes:D.nodes,links:D.links.map(function(l){return{source:l.s,target:l.t,k:l.k}})})
+   .nodeColor('c').nodeVal('v').nodeOpacity(.95).nodeResolution(16)
+   .nodeLabel(function(n){return n.t==='drug'?n.name+'<br>raw P '+n.p+' &rarr; adjusted '+n.adj+'<br>flags: '+n.flags.join(', ')+(n.phys!=null?'<br>physics '+n.phys:'<br>physics: not assessable (biologic)'):n.name})
+   .nodeThreeObject(function(n){var t=new SpriteText(n.t==='drug'?n.name+' '+Math.round(n.adj*100)+'%':n.name,n.t==='disease'?7:(n.t==='drug'?5:4.4),n.t==='gene'?'#2EA38F':(n.t==='drug'?'#2F6FA8':'#E4572E'));t.fontWeight='600';t.position.y=n.t==='gene'?5:(n.t==='drug'?10+n.adj*20:16);return t}).nodeThreeObjectExtend(true)
+   .linkOpacity(.55).linkWidth(function(l){return l.k==='p'?1.4:.6}).linkDirectionalParticles(function(l){return l.k==='p'?2:0}).linkDirectionalParticleWidth(1.6)
+   .onNodeClick(function(n){var r=1+90/Math.hypot(n.x,n.y,n.z);g.cameraPosition({x:n.x*r,y:n.y*r,z:n.z*r},n,800)});
+  g.d3Force('charge').strength(-260);g.d3Force('link').distance(55);
+  g.cameraPosition({z:320});gs.push(g);window.__rethemeGraphs();
+  setTimeout(function(){g.cameraPosition({x:0,y:10,z:300},{x:0,y:0,z:0},900)},3500);
+  window.addEventListener('resize',function(){g.width(el.clientWidth)});
+ }catch(e){msg('The 3D view needs WebGL. The screenshot at the top shows the same graph in 2D.')}
+});
+// ---------- screenshot flow
+(function(){
+ var el=document.getElementById('g4');if(!el)return;
+ var S=[['ans','Answer','img/answer-light.png'],['wb','Workbench','img/workbench-rich.png'],['unc','Uncertainty tiles','img/physics-top-light.png'],['ph','Physics screen','img/physics-detail-light.png']];
+ try{
+  var tl=new THREE.TextureLoader();
+  var g=ForceGraph3D()(el).width(el.clientWidth).height(560).backgroundColor('rgba(0,0,0,0)')
+   .graphData({nodes:S.map(function(s){var i=S.indexOf(s);return{id:s[0],name:s[1],img:s[2],fx:-210+i*140,fy:(i%2?-18:18),fz:(i%2?-40:40)}}),links:[{source:'ans',target:'wb'},{source:'wb',target:'unc'},{source:'unc',target:'ph'}]})
+   .nodeThreeObject(function(n){var tex=tl.load(n.img);tex.colorSpace=THREE.SRGBColorSpace;var m=new THREE.Mesh(new THREE.PlaneGeometry(112,70),new THREE.MeshBasicMaterial({map:tex,side:THREE.DoubleSide}));var t=new SpriteText(n.name,4.5,'#2F6FA8');t.position.y=46;var gp=new THREE.Group();gp.add(m);gp.add(t);return gp})
+   .linkColor(function(){return '#8a979a'}).linkWidth(1.4).linkDirectionalArrowLength(6).linkDirectionalArrowRelPos(.9).linkDirectionalParticles(3).linkDirectionalParticleWidth(2)
+   .onNodeClick(function(n){var r=1+80/Math.hypot(n.x,n.y,n.z);g.cameraPosition({x:n.x*r,y:n.y*r,z:n.z*r},n,800)});
+  g.cameraPosition({x:60,y:40,z:380});
+  setTimeout(function(){g.cameraPosition({x:30,y:20,z:370},{x:0,y:0,z:0},900)},1500);gs.push(g);window.__rethemeGraphs();
+  window.addEventListener('resize',function(){g.width(el.clientWidth)});
+ }catch(e){el.innerHTML='<p style="padding:20px">The 3D view needs WebGL.</p>'}
+})();
 })();
 </script>
-</body>
-</html>
+</body></html>
