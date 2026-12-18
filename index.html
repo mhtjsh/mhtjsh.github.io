@@ -159,38 +159,18 @@
           <h3 class="pub-title"><a href="https://github.com/mhtjsh/therapeutic-workbench" target="_blank">Therapeutic Workbench</a><span class="project-subtitle">Calibrated Drug Repurposing with a Physics Verification Layer</span></h3>
           <div class="pub-authors"><em>Mohit Joshi</em></div>
           <div class="pub-venue">Multi-layer knowledge graphs · Uncertainty quantification · Physical chemistry</div>
-          <button class="pub-abstract-toggle" onclick="toggleAbstract(this)"><span class="toggle-arrow">&#9656;</span> Abstract</button>
-          <div class="pub-abstract">A research workbench that ranks all 14,920 drugs for a disease and shows the evidence behind each one. Retrieval over merged knowledge graphs (OptimusKG, PrimeKG, Hetionet, STRING, UniProt) is the base layer; the contribution is what follows it. <strong>Uncertainty quantification:</strong> isotonic-calibrated probabilities (ECE 0.618 to 0.0008 on held-out diseases), label-conditional conformal sets stratified by disease difficulty (0.908 coverage at a 0.90 target), eight confounder tests, and uncertainty that rises when the ranking is diffuse. <strong>Physics calibration:</strong> nine physical-chemistry checks per candidate, each reporting a measured held-out accuracy and its own limits, with disagreement shown rather than averaged. On repoDB the composite does not separate approved from failed pairs (AUROC 0.496), so it ranks trial-worthiness, not efficacy; that result is reported in full.</div>
+          <button class="pub-abstract-toggle" onclick="toggleAbstract(this)"><span class="toggle-arrow">&#9656;</span> Summary of work</button>
+          <div class="pub-abstract"><ul>
+            <li><strong>What it is.</strong> A workbench that ranks all 14,920 drugs for a disease and shows the evidence behind every candidate.</li>
+            <li><strong>Evidence.</strong> Merged five knowledge graphs (OptimusKG, PrimeKG, Hetionet, STRING, UniProt) on shared identifiers, with live PubMed and ClinicalTrials.gov scored after ranking.</li>
+            <li><strong>Uncertainty quantification.</strong> Isotonic-calibrated probabilities (ECE 0.618 to 0.0008), label-conditional conformal sets (0.908 coverage at a 0.90 target), eight confounder tests, and uncertainty that rises when the ranking is diffuse.</li>
+            <li><strong>Physics calibration.</strong> Nine physical-chemistry checks per candidate, each with a held-out accuracy and stated limits; disagreement is shown, not averaged.</li>
+            <li><strong>Honest result.</strong> On repoDB the composite cannot tell approved from failed pairs (AUROC 0.496): it ranks trial-worthiness, not efficacy.</li>
+          </ul></div>
           <div class="pub-links">
             <a href="https://github.com/mhtjsh/therapeutic-workbench" class="pub-btn" target="_blank"><i class="fa-brands fa-github"></i> GitHub</a>
             <a href="https://github.com/mhtjsh/therapeutic-workbench/blob/main/docs/TECHNICAL_REPORT.md" class="pub-btn" target="_blank">Technical report</a>
           </div>
-        </div>
-      </div>
-
-      <!-- Drug Repurposing -->
-      <div class="pub-item">
-        <div class="pub-body">
-          <div class="pub-abbr"><span>Ongoing</span></div>
-          <h3 class="pub-title">Drug Repurposing and EHR Environment Emulation via Offline Reinforcement Learning</h3>
-          <div class="pub-authors"><em>Mohit Joshi</em></div>
-          <div class="pub-supervisor"><span class="detail-label">Advisor</span> <span class="supervisor-name">Dr. Vivek Rudrapatna</span></div>
-          <div class="pub-venue">UCSF Department of Medicine · Apr 2026 – Present</div>
-          <button class="pub-abstract-toggle" onclick="toggleAbstract(this)"><span class="toggle-arrow">&#9656;</span> Abstract</button>
-          <div class="pub-abstract">Modeling Markov decision processes over EHR data with latent state representations to address sparsity, including Q-value gradient methods. Building an offline RL emulation framework to evaluate drug-repurposing candidates using public resources including LINCS L1000. The goal is to identify new drug targets from observational clinical data without running new trials.</div>
-        </div>
-      </div>
-
-      <!-- Stroke Prognostication -->
-      <div class="pub-item">
-        <div class="pub-body">
-          <div class="pub-abbr"><span>Ongoing · Patent Anticipated</span></div>
-          <h3 class="pub-title">Acute Ischemic Stroke Prognostication -End-to-End Multimodal Framework</h3>
-          <div class="pub-authors"><em>Mohit Joshi</em></div>
-          <div class="pub-supervisor"><span class="detail-label">Advisor</span> <span class="supervisor-name">Dr. Kshitij Jadhav</span></div>
-          <div class="pub-venue">IIT Bombay KCDH · Jan 2025 – Present</div>
-          <button class="pub-abstract-toggle" onclick="toggleAbstract(this)"><span class="toggle-arrow">&#9656;</span> Abstract</button>
-          <div class="pub-abstract">Designed a multimodal medical imaging model using CT, CTA, DWI/ADC, and FLAIR for stroke lesion segmentation and outcome prediction, integrating volumetric features, vascular topology, and clinical variables in a U-Net architecture. Building an end-to-end framework combining 3D segmentation, vessel-level occlusion modeling, and state-space learning to estimate clot burden and predict 90-day outcomes (mRS) within 24h of admission.</div>
         </div>
       </div>
 
