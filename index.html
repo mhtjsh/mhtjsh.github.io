@@ -28,8 +28,8 @@
       <div class="nav-group">
         <ul class="nav-menu" id="navMenu">
           <li><a href="#about" class="active">About</a></li>
-          <li><a href="#experience">Experience</a></li>
           <li><a href="#research">Research</a></li>
+          <li><a href="#experience">Experience</a></li>
           <li><a href="technical/">Technical Writeups</a></li>
           <li><a href="#teaching">Teaching</a></li>
           <li><a href="#courses">Courses</a></li>
@@ -62,14 +62,14 @@
       </div>
       <ol class="toc-list">
         <li><a href="#about"><span>01</span>About</a></li>
-        <li><a href="#experience"><span>02</span>Experience</a></li>
-        <li><a href="#education"><span>03</span>Education</a></li>
-        <li><a href="#teaching"><span>04</span>Teaching</a></li>
-        <li><a href="#courses"><span>05</span>Courses</a></li>
-        <li><a href="#research"><span>06</span>Research Projects</a></li>
-        <li><a href="#exploratory"><span>07</span>Exploratory Projects</a></li>
-        <li><a href="#writing"><span>08</span>Technical Writeups</a></li>
-        <li><a href="#news"><span>09</span>News</a></li>
+        <li><a href="#research"><span>02</span>Research Projects</a></li>
+        <li><a href="#experience"><span>03</span>Experience</a></li>
+        <li><a href="#education"><span>04</span>Education</a></li>
+        <li><a href="#exploratory"><span>05</span>Exploratory Projects</a></li>
+        <li><a href="#writing"><span>06</span>Technical Writeups</a></li>
+        <li><a href="#news"><span>07</span>News</a></li>
+        <li><a href="#teaching"><span>08</span>Teaching</a></li>
+        <li><a href="#courses"><span>09</span>Courses</a></li>
         <li><a href="#awards"><span>10</span>Awards</a></li>
         <li><a href="#contact"><span>11</span>Contact</a></li>
       </ol>
@@ -122,6 +122,132 @@
             I am also interested in exploring other areas, for the sake of "Serendipity" in my Research, currently I am interested in <strong>Scientific Computing</strong> &
             <strong>Quantitative Biology (Dynamical Modelling)</strong>.
           </p>
+        </div>
+      </div>
+    </section>
+
+    <hr>
+
+    <!-- ========== RESEARCH PROJECTS ========== -->
+    <section class="section" id="research">
+      <h2>Research Projects</h2>
+
+      <!-- Size Penalty Loss -Thesis -->
+      <div class="pub-item">
+        <div class="pub-thumb"><img src="assets/img/thesis_thumb.png" alt="Size Penalty Loss"></div>
+        <div class="pub-body">
+          <div class="pub-abbr"><span>Undergraduate Thesis</span></div>
+          <h3 class="pub-title"><a href="Size-Penalty-Loss-Function/">Size Penalty Loss: "What Dice Misses"</a><span class="project-subtitle">Size-Stratified Volume Regularization for Ischemic Stroke Lesion Prognostication</span></h3>
+          <div class="pub-authors"><em>Mohit Joshi</em></div>
+          <div class="pub-supervisor"><span class="detail-label">Supervised by</span> <span class="supervisor-name">Dr. Kshitij Jadhav (IIT Bombay)</span></div>
+          <div class="pub-venue">May 2026 · Patent anticipated</div>
+          <button class="pub-abstract-toggle" onclick="toggleAbstract(this)"><span class="toggle-arrow">&#9656;</span> Abstract</button>
+          <div class="pub-abstract">Small ischemic stroke lesions are difficult targets for deep segmentation models because the positive class can occupy a tiny fraction of the image volume, and voxel-overlap objectives can remain numerically acceptable while clinically important small lesions are missed. This thesis introduces Size Penalty Loss, a continuous size-stratified auxiliary loss for medical image segmentation. The proposed term penalizes relative error between the predicted soft lesion volume and the ground-truth volume, with an exponential weight that gives stronger optimization pressure to smaller lesions. Evaluated with a 3D Attention U-Net using ADC, DWI, and an ADC-DWI mismatch channel on two ischemic stroke MRI datasets. Size Penalty improves missed-lesion count, detection, RVE, RQ, PQ, and ASSD -with the clearest gain in sub-milliliter lesions.</div>
+          <div class="pub-links">
+            <a href="assets/docs/Thesis.pdf" class="pub-btn" target="_blank">Thesis PDF</a>
+            <a href="assets/docs/presentation.pdf" class="pub-btn" target="_blank">Slides</a>
+            <a href="Size-Penalty-Loss-Function/" class="pub-btn" target="_blank">Project page →</a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Therapeutic Workbench -->
+      <div class="pub-item">
+        <div class="pub-thumb"><img src="assets/img/workbench_thumb.png" alt="Therapeutic Workbench: candidate ranking and knowledge subgraph"></div>
+        <div class="pub-body">
+          <div class="pub-abbr"><span>Open Source</span></div>
+          <h3 class="pub-title"><a href="https://github.com/mhtjsh/therapeutic-workbench" target="_blank">Therapeutic Workbench</a><span class="project-subtitle">Calibrated Drug Repurposing with a Physics Verification Layer</span></h3>
+          <div class="pub-authors"><em>Mohit Joshi</em></div>
+          <div class="pub-venue">Multi-layer knowledge graphs · Uncertainty quantification · Physical chemistry</div>
+          <button class="pub-abstract-toggle" onclick="toggleAbstract(this)"><span class="toggle-arrow">&#9656;</span> Abstract</button>
+          <div class="pub-abstract">A research workbench that ranks all 14,920 drugs for a disease and shows the evidence behind each one. Retrieval over merged knowledge graphs (OptimusKG, PrimeKG, Hetionet, STRING, UniProt) is the base layer; the contribution is what follows it. <strong>Uncertainty quantification:</strong> isotonic-calibrated probabilities (ECE 0.618 to 0.0008 on held-out diseases), label-conditional conformal sets stratified by disease difficulty (0.908 coverage at a 0.90 target), eight confounder tests, and uncertainty that rises when the ranking is diffuse. <strong>Physics calibration:</strong> nine physical-chemistry checks per candidate, each reporting a measured held-out accuracy and its own limits, with disagreement shown rather than averaged. On repoDB the composite does not separate approved from failed pairs (AUROC 0.496), so it ranks trial-worthiness, not efficacy; that result is reported in full.</div>
+          <div class="pub-links">
+            <a href="https://github.com/mhtjsh/therapeutic-workbench" class="pub-btn" target="_blank"><i class="fa-brands fa-github"></i> GitHub</a>
+            <a href="https://github.com/mhtjsh/therapeutic-workbench/blob/main/docs/TECHNICAL_REPORT.md" class="pub-btn" target="_blank">Technical report</a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Drug Repurposing -->
+      <div class="pub-item">
+        <div class="pub-body">
+          <div class="pub-abbr"><span>Ongoing</span></div>
+          <h3 class="pub-title">Drug Repurposing and EHR Environment Emulation via Offline Reinforcement Learning</h3>
+          <div class="pub-authors"><em>Mohit Joshi</em></div>
+          <div class="pub-supervisor"><span class="detail-label">Advisor</span> <span class="supervisor-name">Dr. Vivek Rudrapatna</span></div>
+          <div class="pub-venue">UCSF Department of Medicine · Apr 2026 – Present</div>
+          <button class="pub-abstract-toggle" onclick="toggleAbstract(this)"><span class="toggle-arrow">&#9656;</span> Abstract</button>
+          <div class="pub-abstract">Modeling Markov decision processes over EHR data with latent state representations to address sparsity, including Q-value gradient methods. Building an offline RL emulation framework to evaluate drug-repurposing candidates using public resources including LINCS L1000. The goal is to identify new drug targets from observational clinical data without running new trials.</div>
+        </div>
+      </div>
+
+      <!-- Stroke Prognostication -->
+      <div class="pub-item">
+        <div class="pub-body">
+          <div class="pub-abbr"><span>Ongoing · Patent Anticipated</span></div>
+          <h3 class="pub-title">Acute Ischemic Stroke Prognostication -End-to-End Multimodal Framework</h3>
+          <div class="pub-authors"><em>Mohit Joshi</em></div>
+          <div class="pub-supervisor"><span class="detail-label">Advisor</span> <span class="supervisor-name">Dr. Kshitij Jadhav</span></div>
+          <div class="pub-venue">IIT Bombay KCDH · Jan 2025 – Present</div>
+          <button class="pub-abstract-toggle" onclick="toggleAbstract(this)"><span class="toggle-arrow">&#9656;</span> Abstract</button>
+          <div class="pub-abstract">Designed a multimodal medical imaging model using CT, CTA, DWI/ADC, and FLAIR for stroke lesion segmentation and outcome prediction, integrating volumetric features, vascular topology, and clinical variables in a U-Net architecture. Building an end-to-end framework combining 3D segmentation, vessel-level occlusion modeling, and state-space learning to estimate clot burden and predict 90-day outcomes (mRS) within 24h of admission.</div>
+        </div>
+      </div>
+
+      <!-- Uncertainty-Aware -->
+      <div class="pub-item">
+        <div class="pub-body">
+          <div class="pub-abbr"><span>IIT Bombay</span></div>
+          <h3 class="pub-title">Uncertainty-Aware Medical Reasoning in Language Models</h3>
+          <div class="pub-authors"><em>Mohit Joshi</em></div>
+          <div class="pub-supervisor"><span class="detail-label">Advisor</span> <span class="supervisor-name">Dr. Kshitij Jadhav</span></div>
+          <div class="pub-venue">IIT Bombay KCDH · Aug – Dec 2025</div>
+          <button class="pub-abstract-toggle" onclick="toggleAbstract(this)"><span class="toggle-arrow">&#9656;</span> Abstract</button>
+          <div class="pub-abstract">Developed a Bayesian region-detection model combining Monte Carlo Dropout for epistemic uncertainty with direct prediction of aleatoric variance, enabling robust, uncertainty-aware X-ray report generation. Implemented a Gaussian NLL objective that predicts bounding-box coordinates together with their inherent σ, allowing the system to flag spatially ambiguous regions. Built an uncertainty-aware gating mechanism that suppresses auto-generated sentences for low-confidence regions and prioritizes radiologist review.</div>
+        </div>
+      </div>
+
+      <!-- Neurodegeneration -->
+      <div class="pub-item">
+        <div class="pub-body">
+          <div class="pub-abbr"><span>IIT Bombay</span></div>
+          <h3 class="pub-title">Mechanistic Deep Learning for Predicting Neurodegenerative Disease Progression</h3>
+          <div class="pub-authors"><em>Mohit Joshi</em></div>
+          <div class="pub-supervisor"><span class="detail-label">Advisor</span> <span class="supervisor-name">Dr. Kshitij Jadhav</span></div>
+          <div class="pub-venue">IIT Bombay KCDH · Aug – Dec 2025</div>
+          <button class="pub-abstract-toggle" onclick="toggleAbstract(this)"><span class="toggle-arrow">&#9656;</span> Abstract</button>
+          <div class="pub-abstract">Developed a BLIP-2-inspired architecture interfacing frozen foundation models (Swin-UNETR for 3D MRI, scGPT for omics) with trainable Q-Formers to distill ADNI data into compact latent representations. Explored Amyloid-β and Tau pathologies as a multi-agent biological game, using cross-modal attention to identify mechanistic drivers. Prototyped continuous-time forecasting using neural ODE/SDE with adversarial training via the Gillespie algorithm.</div>
+        </div>
+      </div>
+
+      <!-- Protein-DNA -->
+      <div class="pub-item">
+        <div class="pub-body">
+          <div class="pub-abbr"><span>IIT Jodhpur</span></div>
+          <h3 class="pub-title">Protein–DNA Affinity Interface Analysis Tool</h3>
+          <div class="pub-authors"><em>Mohit Joshi</em></div>
+          <div class="pub-supervisor"><span class="detail-label">Advisor</span> <span class="supervisor-name">Dr. Sucharita Dey</span></div>
+          <div class="pub-venue">IIT Jodhpur · May – Jun 2025</div>
+          <button class="pub-abstract-toggle" onclick="toggleAbstract(this)"><span class="toggle-arrow">&#9656;</span> Abstract</button>
+          <div class="pub-abstract">Developed an automated protein–DNA interface analysis pipeline in Snakemake to process multichain PDB files, integrating Python, Fortran, and shell scripts with Naccess, HBPLUS, and FreeSASA for comprehensive aggregation. Containerized with Docker, reducing setup time by 90%+. Submitted a detailed report covering objectives, protocol, and findings.</div>
+          <div class="pub-links" style="margin-top: 10px;">
+            <a href="https://github.com/mhtjsh/ProteinDNAInterfaceAnalysis" class="pub-btn" target="_blank"><i class="fa-brands fa-github"></i> GitHub</a>
+          </div>
+        </div>
+      </div>
+
+      <!-- COVID -->
+      <div class="pub-item">
+        <div class="pub-body">
+          <div class="pub-abbr"><span>Self-Supervised</span></div>
+          <h3 class="pub-title">Immune Signature Analysis in Post-Acute COVID-19 Lung Sequelae</h3>
+          <div class="pub-authors"><em>Mohit Joshi</em></div>
+          <div class="pub-venue">Jan – Apr 2025</div>
+          <button class="pub-abstract-toggle" onclick="toggleAbstract(this)"><span class="toggle-arrow">&#9656;</span> Abstract</button>
+          <div class="pub-abstract">Engineered a scalable scRNA-seq pipeline in R (Seurat, SCTransform) analyzing post-COVID lung T cells, identifying persistent pro-inflammatory signatures (IL32, CCL5, CD8A, NKG7). Reactome and DAVID pathway analysis revealed sustained T-cell cytotoxicity and IFN-γ signaling. Proposed an ODE model to translate static gene signatures into dynamic hypotheses of post-acute lung damage.</div>
+          <div class="pub-links" style="margin-top: 10px;">
+            <a href="https://github.com/mhtjsh/covid19-scRNAseq-Tcell-analysis" class="pub-btn" target="_blank"><i class="fa-brands fa-github"></i> GitHub</a>
+          </div>
         </div>
       </div>
     </section>
@@ -192,6 +318,82 @@
           <div class="edu-meta">Jan 2026 – Jun 2026 · Coursework: Computer Vision (medical imaging), Biophysics · Advisor: <a href="https://www.kcdh.iitb.ac.in/~kshitij/browser/" target="_blank">Dr. Kshitij Jadhav</a></div>
         </div>
       </div>
+    </section>
+
+    <hr>
+
+    <!-- ========== EXPLORATORY PROJECTS ========== -->
+    <section class="section" id="exploratory">
+      <h2>Exploratory Projects</h2>
+
+      <!-- PINNs -->
+      <div class="pub-item">
+        <div class="pub-body">
+          <div class="pub-abbr"><span>Self-Supervised</span></div>
+          <h3 class="pub-title">Physics-Informed Neural Networks (PINNs) for Partial Differential Equations</h3>
+          <div class="pub-authors"><em>Mohit Joshi</em></div>
+          <div class="pub-venue">Exploratory Project</div>
+          <button class="pub-abstract-toggle" onclick="toggleAbstract(this)"><span class="toggle-arrow">&#9656;</span> Details</button>
+          <div class="pub-abstract">Implemented Physics-Informed Neural Networks to solve the Burgers' equation and electrostatic potential through the Laplace equation. This project explores the integration of physical laws into neural network loss functions for data-driven discovery of partial differential equations.</div>
+          <div class="pub-links" style="margin-top: 10px;">
+            <a href="https://github.com/mhtjsh/PINN" class="pub-btn" target="_blank"><i class="fa-brands fa-github"></i> GitHub</a>
+          </div>
+        </div>
+      </div>
+
+      <!-- PySR -->
+      <div class="pub-item">
+        <div class="pub-body">
+          <div class="pub-abbr"><span>Self_supervised</span></div>
+          <h3 class="pub-title">Symbolic Regression &amp; Sparse Identification for SIR Epidemic Modeling</h3>
+          <div class="pub-authors"><em>Mohit Joshi</em></div>
+          <div class="pub-venue">Exploratory Project</div>
+          <button class="pub-abstract-toggle" onclick="toggleAbstract(this)"><span class="toggle-arrow">&#9656;</span> Details</button>
+          <div class="pub-abstract">Conducted a comparative analysis between PySR (Symbolic Regression) and SINDy (Sparse Identification of Nonlinear Dynamics) to model epidemic spread using the SIR mathematical framework. This work examines the interpretability and predictive power of equation discovery methods.</div>
+          <div class="pub-links" style="margin-top: 10px;">
+            <a href="https://github.com/mhtjsh/PySR_and_SINDY_Comparision" class="pub-btn" target="_blank"><i class="fa-brands fa-github"></i> GitHub</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <hr>
+
+    <!-- ========== TECHNICAL WRITEUPS ========== -->
+    <section class="section" id="writing" aria-labelledby="writing-title">
+      <div class="section-heading-row">
+        <h2 id="writing-title">Technical Writeups</h2>
+        <a href="technical/" class="writing-back">All writeups →</a>
+      </div>
+      <article class="pub-item">
+        <div class="pub-body">
+          <div class="pub-abbr"><span>Hypothesis work · May 2026</span></div>
+          <h3 class="pub-title"><a href="implicit-rewards/">Domain-Agnostic Implicit Rewards in Generative Models</a><span class="project-subtitle">Decoupling Reasoning Quality from Quantity of Knowledge</span></h3>
+          <p class="exp-desc">A working hypothesis for finding domain-agnostic behavioral signals in reasoning trajectories, measuring them through Epiplexity, and using them as implicit rewards for Recursive Language Models.</p>
+          <div class="pub-links">
+            <a href="implicit-rewards/" class="pub-btn">Read article →</a>
+          </div>
+        </div>
+      </article>
+    </section>
+
+    <hr>
+
+    <!-- ========== NEWS ========== -->
+    <section class="section" id="news">
+      <h2>News</h2>
+      <table class="news-table">
+        <tr><td class="date">Aug 2026</td><td class="desc">Started research at <a href="https://www.iairo.ai/" target="_blank"><strong>Indian AI Research Organisation (IAIRO)</strong></a> in <strong>Pre-training</strong></td></tr>
+        <tr><td class="date">May 2026</td><td class="desc">Undergraduate thesis defended — <strong>"What Dice Misses": Size Penalty Loss</strong></td></tr>
+        <tr><td class="date">Apr 2026</td><td class="desc">Began visiting research at <strong>UCSF</strong>, USA with <a href="https://medicine.ucsf.edu/people/vivek-rudrapatna" target="_blank">Dr. Vivek Rudrapatna</a></td></tr>
+        <tr><td class="date">Jan 2026</td><td class="desc">Exchange semester at <strong>IIT Bombay</strong>, Koita Centre for Digital Health</td></tr>
+        <tr><td class="date">Aug 2025</td><td class="desc">Started research at <strong>IIT Bombay</strong> with <a href="https://www.kcdh.iitb.ac.in/~kshitij/browser/" target="_blank">Dr. Kshitij Jadhav</a></td></tr>
+        <tr><td class="date">May 2025</td><td class="desc">Research internship at <strong>IIT Jodhpur</strong> with <a href="https://www.iitj.ac.in/People/Profile/dcba7c86-0698-466e-b17a-9504b80c2dd7" target="_blank">Dr. Sucharita Dey</a></td></tr>
+        <tr><td class="date">Feb 2025</td><td class="desc"><strong>Best Poster Presenter</strong> -CME Immunology, Institute of Advanced Research</td></tr>
+        <tr><td class="date">Mar 2024</td><td class="desc"><strong>Best Poster Presenter</strong> -Annual Research and Innovation Conclave (ARIC)</td></tr>
+        <tr><td class="date">2024</td><td class="desc">3rd place -<strong>Gujarat Government Healthcare Hackathon</strong></td></tr>
+        <!-- Add more news here -->
+      </table>
     </section>
 
     <hr>
@@ -325,191 +527,6 @@
           </a>
         </div>
       </article>
-    </section>
-
-    <hr>
-
-    <!-- ========== RESEARCH PROJECTS ========== -->
-    <section class="section" id="research">
-      <h2>Research Projects</h2>
-
-      <!-- Size Penalty Loss -Thesis -->
-      <div class="pub-item">
-        <div class="pub-thumb"><img src="assets/img/thesis_thumb.png" alt="Size Penalty Loss"></div>
-        <div class="pub-body">
-          <div class="pub-abbr"><span>Undergraduate Thesis</span></div>
-          <h3 class="pub-title"><a href="Size-Penalty-Loss-Function/">Size Penalty Loss: "What Dice Misses"</a><span class="project-subtitle">Size-Stratified Volume Regularization for Ischemic Stroke Lesion Prognostication</span></h3>
-          <div class="pub-authors"><em>Mohit Joshi</em></div>
-          <div class="pub-supervisor"><span class="detail-label">Supervised by</span> <span class="supervisor-name">Dr. Kshitij Jadhav (IIT Bombay)</span></div>
-          <div class="pub-venue">May 2026 · Patent anticipated</div>
-          <button class="pub-abstract-toggle" onclick="toggleAbstract(this)"><span class="toggle-arrow">&#9656;</span> Abstract</button>
-          <div class="pub-abstract">Small ischemic stroke lesions are difficult targets for deep segmentation models because the positive class can occupy a tiny fraction of the image volume, and voxel-overlap objectives can remain numerically acceptable while clinically important small lesions are missed. This thesis introduces Size Penalty Loss, a continuous size-stratified auxiliary loss for medical image segmentation. The proposed term penalizes relative error between the predicted soft lesion volume and the ground-truth volume, with an exponential weight that gives stronger optimization pressure to smaller lesions. Evaluated with a 3D Attention U-Net using ADC, DWI, and an ADC-DWI mismatch channel on two ischemic stroke MRI datasets. Size Penalty improves missed-lesion count, detection, RVE, RQ, PQ, and ASSD -with the clearest gain in sub-milliliter lesions.</div>
-          <div class="pub-links">
-            <a href="assets/docs/Thesis.pdf" class="pub-btn" target="_blank">Thesis PDF</a>
-            <a href="assets/docs/presentation.pdf" class="pub-btn" target="_blank">Slides</a>
-            <a href="Size-Penalty-Loss-Function/" class="pub-btn" target="_blank">Project page →</a>
-          </div>
-        </div>
-      </div>
-
-      <!-- Drug Repurposing -->
-      <div class="pub-item">
-        <div class="pub-body">
-          <div class="pub-abbr"><span>Ongoing</span></div>
-          <h3 class="pub-title">Drug Repurposing and EHR Environment Emulation via Offline Reinforcement Learning</h3>
-          <div class="pub-authors"><em>Mohit Joshi</em></div>
-          <div class="pub-supervisor"><span class="detail-label">Advisor</span> <span class="supervisor-name">Dr. Vivek Rudrapatna</span></div>
-          <div class="pub-venue">UCSF Department of Medicine · Apr 2026 – Present</div>
-          <button class="pub-abstract-toggle" onclick="toggleAbstract(this)"><span class="toggle-arrow">&#9656;</span> Abstract</button>
-          <div class="pub-abstract">Modeling Markov decision processes over EHR data with latent state representations to address sparsity, including Q-value gradient methods. Building an offline RL emulation framework to evaluate drug-repurposing candidates using public resources including LINCS L1000. The goal is to identify new drug targets from observational clinical data without running new trials.</div>
-        </div>
-      </div>
-
-      <!-- Stroke Prognostication -->
-      <div class="pub-item">
-        <div class="pub-body">
-          <div class="pub-abbr"><span>Ongoing · Patent Anticipated</span></div>
-          <h3 class="pub-title">Acute Ischemic Stroke Prognostication -End-to-End Multimodal Framework</h3>
-          <div class="pub-authors"><em>Mohit Joshi</em></div>
-          <div class="pub-supervisor"><span class="detail-label">Advisor</span> <span class="supervisor-name">Dr. Kshitij Jadhav</span></div>
-          <div class="pub-venue">IIT Bombay KCDH · Jan 2025 – Present</div>
-          <button class="pub-abstract-toggle" onclick="toggleAbstract(this)"><span class="toggle-arrow">&#9656;</span> Abstract</button>
-          <div class="pub-abstract">Designed a multimodal medical imaging model using CT, CTA, DWI/ADC, and FLAIR for stroke lesion segmentation and outcome prediction, integrating volumetric features, vascular topology, and clinical variables in a U-Net architecture. Building an end-to-end framework combining 3D segmentation, vessel-level occlusion modeling, and state-space learning to estimate clot burden and predict 90-day outcomes (mRS) within 24h of admission.</div>
-        </div>
-      </div>
-
-      <!-- Uncertainty-Aware -->
-      <div class="pub-item">
-        <div class="pub-body">
-          <div class="pub-abbr"><span>IIT Bombay</span></div>
-          <h3 class="pub-title">Uncertainty-Aware Medical Reasoning in Language Models</h3>
-          <div class="pub-authors"><em>Mohit Joshi</em></div>
-          <div class="pub-supervisor"><span class="detail-label">Advisor</span> <span class="supervisor-name">Dr. Kshitij Jadhav</span></div>
-          <div class="pub-venue">IIT Bombay KCDH · Aug – Dec 2025</div>
-          <button class="pub-abstract-toggle" onclick="toggleAbstract(this)"><span class="toggle-arrow">&#9656;</span> Abstract</button>
-          <div class="pub-abstract">Developed a Bayesian region-detection model combining Monte Carlo Dropout for epistemic uncertainty with direct prediction of aleatoric variance, enabling robust, uncertainty-aware X-ray report generation. Implemented a Gaussian NLL objective that predicts bounding-box coordinates together with their inherent σ, allowing the system to flag spatially ambiguous regions. Built an uncertainty-aware gating mechanism that suppresses auto-generated sentences for low-confidence regions and prioritizes radiologist review.</div>
-        </div>
-      </div>
-
-      <!-- Neurodegeneration -->
-      <div class="pub-item">
-        <div class="pub-body">
-          <div class="pub-abbr"><span>IIT Bombay</span></div>
-          <h3 class="pub-title">Mechanistic Deep Learning for Predicting Neurodegenerative Disease Progression</h3>
-          <div class="pub-authors"><em>Mohit Joshi</em></div>
-          <div class="pub-supervisor"><span class="detail-label">Advisor</span> <span class="supervisor-name">Dr. Kshitij Jadhav</span></div>
-          <div class="pub-venue">IIT Bombay KCDH · Aug – Dec 2025</div>
-          <button class="pub-abstract-toggle" onclick="toggleAbstract(this)"><span class="toggle-arrow">&#9656;</span> Abstract</button>
-          <div class="pub-abstract">Developed a BLIP-2-inspired architecture interfacing frozen foundation models (Swin-UNETR for 3D MRI, scGPT for omics) with trainable Q-Formers to distill ADNI data into compact latent representations. Explored Amyloid-β and Tau pathologies as a multi-agent biological game, using cross-modal attention to identify mechanistic drivers. Prototyped continuous-time forecasting using neural ODE/SDE with adversarial training via the Gillespie algorithm.</div>
-        </div>
-      </div>
-
-      <!-- Protein-DNA -->
-      <div class="pub-item">
-        <div class="pub-body">
-          <div class="pub-abbr"><span>IIT Jodhpur</span></div>
-          <h3 class="pub-title">Protein–DNA Affinity Interface Analysis Tool</h3>
-          <div class="pub-authors"><em>Mohit Joshi</em></div>
-          <div class="pub-supervisor"><span class="detail-label">Advisor</span> <span class="supervisor-name">Dr. Sucharita Dey</span></div>
-          <div class="pub-venue">IIT Jodhpur · May – Jun 2025</div>
-          <button class="pub-abstract-toggle" onclick="toggleAbstract(this)"><span class="toggle-arrow">&#9656;</span> Abstract</button>
-          <div class="pub-abstract">Developed an automated protein–DNA interface analysis pipeline in Snakemake to process multichain PDB files, integrating Python, Fortran, and shell scripts with Naccess, HBPLUS, and FreeSASA for comprehensive aggregation. Containerized with Docker, reducing setup time by 90%+. Submitted a detailed report covering objectives, protocol, and findings.</div>
-          <div class="pub-links" style="margin-top: 10px;">
-            <a href="https://github.com/mhtjsh/ProteinDNAInterfaceAnalysis" class="pub-btn" target="_blank"><i class="fa-brands fa-github"></i> GitHub</a>
-          </div>
-        </div>
-      </div>
-
-      <!-- COVID -->
-      <div class="pub-item">
-        <div class="pub-body">
-          <div class="pub-abbr"><span>Self-Supervised</span></div>
-          <h3 class="pub-title">Immune Signature Analysis in Post-Acute COVID-19 Lung Sequelae</h3>
-          <div class="pub-authors"><em>Mohit Joshi</em></div>
-          <div class="pub-venue">Jan – Apr 2025</div>
-          <button class="pub-abstract-toggle" onclick="toggleAbstract(this)"><span class="toggle-arrow">&#9656;</span> Abstract</button>
-          <div class="pub-abstract">Engineered a scalable scRNA-seq pipeline in R (Seurat, SCTransform) analyzing post-COVID lung T cells, identifying persistent pro-inflammatory signatures (IL32, CCL5, CD8A, NKG7). Reactome and DAVID pathway analysis revealed sustained T-cell cytotoxicity and IFN-γ signaling. Proposed an ODE model to translate static gene signatures into dynamic hypotheses of post-acute lung damage.</div>
-          <div class="pub-links" style="margin-top: 10px;">
-            <a href="https://github.com/mhtjsh/covid19-scRNAseq-Tcell-analysis" class="pub-btn" target="_blank"><i class="fa-brands fa-github"></i> GitHub</a>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <hr>
-
-    <!-- ========== EXPLORATORY PROJECTS ========== -->
-    <section class="section" id="exploratory">
-      <h2>Exploratory Projects</h2>
-
-      <!-- PINNs -->
-      <div class="pub-item">
-        <div class="pub-body">
-          <div class="pub-abbr"><span>Self-Supervised</span></div>
-          <h3 class="pub-title">Physics-Informed Neural Networks (PINNs) for Partial Differential Equations</h3>
-          <div class="pub-authors"><em>Mohit Joshi</em></div>
-          <div class="pub-venue">Exploratory Project</div>
-          <button class="pub-abstract-toggle" onclick="toggleAbstract(this)"><span class="toggle-arrow">&#9656;</span> Details</button>
-          <div class="pub-abstract">Implemented Physics-Informed Neural Networks to solve the Burgers' equation and electrostatic potential through the Laplace equation. This project explores the integration of physical laws into neural network loss functions for data-driven discovery of partial differential equations.</div>
-          <div class="pub-links" style="margin-top: 10px;">
-            <a href="https://github.com/mhtjsh/PINN" class="pub-btn" target="_blank"><i class="fa-brands fa-github"></i> GitHub</a>
-          </div>
-        </div>
-      </div>
-
-      <!-- PySR -->
-      <div class="pub-item">
-        <div class="pub-body">
-          <div class="pub-abbr"><span>Self_supervised</span></div>
-          <h3 class="pub-title">Symbolic Regression &amp; Sparse Identification for SIR Epidemic Modeling</h3>
-          <div class="pub-authors"><em>Mohit Joshi</em></div>
-          <div class="pub-venue">Exploratory Project</div>
-          <button class="pub-abstract-toggle" onclick="toggleAbstract(this)"><span class="toggle-arrow">&#9656;</span> Details</button>
-          <div class="pub-abstract">Conducted a comparative analysis between PySR (Symbolic Regression) and SINDy (Sparse Identification of Nonlinear Dynamics) to model epidemic spread using the SIR mathematical framework. This work examines the interpretability and predictive power of equation discovery methods.</div>
-          <div class="pub-links" style="margin-top: 10px;">
-            <a href="https://github.com/mhtjsh/PySR_and_SINDY_Comparision" class="pub-btn" target="_blank"><i class="fa-brands fa-github"></i> GitHub</a>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <hr>
-
-    <!-- ========== TECHNICAL WRITEUPS ========== -->
-    <section class="section" id="writing" aria-labelledby="writing-title">
-      <div class="section-heading-row">
-        <h2 id="writing-title">Technical Writeups</h2>
-        <a href="technical/" class="writing-back">All writeups →</a>
-      </div>
-      <article class="pub-item">
-        <div class="pub-body">
-          <div class="pub-abbr"><span>Hypothesis work · May 2026</span></div>
-          <h3 class="pub-title"><a href="implicit-rewards/">Domain-Agnostic Implicit Rewards in Generative Models</a><span class="project-subtitle">Decoupling Reasoning Quality from Quantity of Knowledge</span></h3>
-          <p class="exp-desc">A working hypothesis for finding domain-agnostic behavioral signals in reasoning trajectories, measuring them through Epiplexity, and using them as implicit rewards for Recursive Language Models.</p>
-          <div class="pub-links">
-            <a href="implicit-rewards/" class="pub-btn">Read article →</a>
-          </div>
-        </div>
-      </article>
-    </section>
-
-    <hr>
-
-    <!-- ========== NEWS ========== -->
-    <section class="section" id="news">
-      <h2>News</h2>
-      <table class="news-table">
-        <tr><td class="date">Aug 2026</td><td class="desc">Started research at <a href="https://www.iairo.ai/" target="_blank"><strong>Indian AI Research Organisation (IAIRO)</strong></a> in <strong>Pre-training</strong></td></tr>
-        <tr><td class="date">May 2026</td><td class="desc">Undergraduate thesis defended — <strong>"What Dice Misses": Size Penalty Loss</strong></td></tr>
-        <tr><td class="date">Apr 2026</td><td class="desc">Began visiting research at <strong>UCSF</strong>, USA with <a href="https://medicine.ucsf.edu/people/vivek-rudrapatna" target="_blank">Dr. Vivek Rudrapatna</a></td></tr>
-        <tr><td class="date">Jan 2026</td><td class="desc">Exchange semester at <strong>IIT Bombay</strong>, Koita Centre for Digital Health</td></tr>
-        <tr><td class="date">Aug 2025</td><td class="desc">Started research at <strong>IIT Bombay</strong> with <a href="https://www.kcdh.iitb.ac.in/~kshitij/browser/" target="_blank">Dr. Kshitij Jadhav</a></td></tr>
-        <tr><td class="date">May 2025</td><td class="desc">Research internship at <strong>IIT Jodhpur</strong> with <a href="https://www.iitj.ac.in/People/Profile/dcba7c86-0698-466e-b17a-9504b80c2dd7" target="_blank">Dr. Sucharita Dey</a></td></tr>
-        <tr><td class="date">Feb 2025</td><td class="desc"><strong>Best Poster Presenter</strong> -CME Immunology, Institute of Advanced Research</td></tr>
-        <tr><td class="date">Mar 2024</td><td class="desc"><strong>Best Poster Presenter</strong> -Annual Research and Innovation Conclave (ARIC)</td></tr>
-        <tr><td class="date">2024</td><td class="desc">3rd place -<strong>Gujarat Government Healthcare Hackathon</strong></td></tr>
-        <!-- Add more news here -->
-      </table>
     </section>
 
     <hr>
