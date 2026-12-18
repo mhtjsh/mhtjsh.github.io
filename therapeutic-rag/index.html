@@ -371,6 +371,7 @@ fetch('img/ibd-drugs.json').then(function(r){return r.json()}).then(function(D){
   g.d3Force('charge').strength(-70);g.d3Force('link').distance(function(l){return l.k==='dis'?70:45});
   g.cameraPosition({x:300,y:170,z:330},{x:0,y:90,z:0});gs.push(g);window.__rethemeGraphs();
   window.addEventListener('resize',function(){g.width(el.clientWidth)});
+  window.__show=show;window.__D=D;
   function show(d){
    var drop=Math.round((1-d.adj/d.raw)*100),fl=Object.keys(d.flags).map(function(k){return '<div class="flag"><b>'+k.replace(/_/g,' ')+'.</b> '+d.flags[k]+'</div>'}).join('')||'<p>No flags.</p>';
    document.getElementById('insp').innerHTML='<p class="insp-h">'+d.name+'</p>'+
