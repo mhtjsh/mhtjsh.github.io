@@ -39,11 +39,11 @@ function setTheme(t, remember) {
       : '<i class="fa-solid fa-moon"></i>';
     toggleBtn.setAttribute('aria-label', `Switch to ${t === 'dark' ? 'light' : 'dark'} theme`);
   }
-  if (remember) { try { localStorage.setItem('theme', t); } catch (e) { /* the choice lasts for this visit */ } }
+  if (remember) { try { localStorage.setItem('site-theme', t); localStorage.setItem('theme', t); } catch (e) { /* the choice lasts for this visit */ } }
 }
 
 let saved = null;
-try { saved = localStorage.getItem('theme'); } catch (e) { /* storage blocked */ }
+try { saved = localStorage.getItem('site-theme'); } catch (e) { /* storage blocked */ }
 const systemDark = window.matchMedia('(prefers-color-scheme: dark)');
 // a reader's own choice wins; otherwise follow the device
 setTheme(saved === 'dark' || saved === 'light' ? saved : (systemDark.matches ? 'dark' : 'light'));
