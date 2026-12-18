@@ -1,3 +1,4 @@
+@import url('https://fonts.googleapis.com/css2?family=Figtree:wght@400..700&family=JetBrains+Mono:wght@400;700&display=swap');
 /* ==============================================
    MOHIT JOSHI — Research and technical writing
    ============================================== */
@@ -6,65 +7,65 @@
 :root {
   --bg: #ffffff;
   --surface: #ffffff;
-  --surface-strong: #ffffff;
-  --text: #24292e;
-  --text-light: #595959;
-  --text-muted: #737373;
-  --accent: #515151;
-  --accent-hover: #111111;
-  --accent-blue: #515151;
-  --accent-blue-hover: #111111;
-  --link-color: #285b83;
-  --link-hover: #173e5d;
-  --divider: #dfe4e8;
+  --surface-strong: #f3f6fb;
+  --text: #131a26;
+  --text-light: #55607a;
+  --text-muted: #5f6b85;
+  --accent: #1f4e9e;
+  --accent-hover: #173c7a;
+  --accent-blue: #1f4e9e;
+  --accent-blue-hover: #173c7a;
+  --link-color: #1f4e9e;
+  --link-hover: #173c7a;
+  --divider: #d9e0ec;
   --card-bg: var(--surface);
-  --card-border: #dfe4e8;
+  --card-border: #d9e0ec;
   --sidebar-bg: #ffffff;
   --nav-bg: #ffffff;
   --ambient: transparent;
-  --accent-soft: #f5f5f5;
-  --tag-bg: #f5f5f5;
-  --tag-text: #595959;
-  --tag-blue-bg: #f5f5f5;
-  --tag-blue-text: #595959;
+  --accent-soft: #f3f6fb;
+  --tag-bg: #dce6f5;
+  --tag-text: #1f4e9e;
+  --tag-blue-bg: #dce6f5;
+  --tag-blue-text: #1f4e9e;
   --preview-bg: var(--surface-strong);
-  --preview-shadow: 0 4px 24px rgba(0,0,0,0.15);
+  --preview-shadow: 0 4px 24px rgba(19,26,38,0.14);
   --glass-shadow: none;
   --shadow-sm: none;
-  --font-heading: 'Inter', sans-serif;
+  --font-heading: 'Figtree', 'Inter', system-ui, sans-serif;
   /* Legacy heading token retained for the existing component styles. */
   --font-serif: var(--font-heading);
-  --font-sans: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Helvetica Neue', Helvetica, Arial, sans-serif;
-  --font-mono: 'SFMono-Regular', Consolas, 'Liberation Mono', monospace;
+  --font-sans: 'Figtree', -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Helvetica Neue', Helvetica, Arial, sans-serif;
+  --font-mono: 'JetBrains Mono', 'SFMono-Regular', Consolas, 'Liberation Mono', monospace;
 }
 
 /* ---------- Variables: Dark ---------- */
 html[data-theme="dark"] {
-  --bg: #20252b;
-  --surface: #24292e;
-  --surface-strong: #262626;
-  --text: #eaeaea;
-  --text-light: #b5b5b5;
-  --text-muted: #999999;
-  --accent: #bcbcbc;
-  --accent-hover: #ffffff;
-  --accent-blue: #bcbcbc;
-  --accent-blue-hover: #ffffff;
-  --link-color: #9cc7e8;
-  --link-hover: #c0def4;
-  --divider: #3b4249;
+  --bg: #0f131b;
+  --surface: #171d29;
+  --surface-strong: #171d29;
+  --text: #e8ecf4;
+  --text-light: #a4aec4;
+  --text-muted: #8e98b0;
+  --accent: #6f9bea;
+  --accent-hover: #a3c0f3;
+  --accent-blue: #6f9bea;
+  --accent-blue-hover: #a3c0f3;
+  --link-color: #8fb3f2;
+  --link-hover: #bcd2f7;
+  --divider: #2a3346;
   --card-bg: var(--surface);
-  --card-border: rgba(255,255,255,0.08);
-  --sidebar-bg: #20252b;
-  --nav-bg: #20252b;
+  --card-border: #2a3346;
+  --sidebar-bg: #0f131b;
+  --nav-bg: #0f131b;
   --ambient: transparent;
-  --accent-soft: #262626;
-  --tag-bg: #262626;
-  --tag-text: #b5b5b5;
-  --tag-blue-bg: #262626;
-  --tag-blue-text: #b5b5b5;
-  --preview-bg: #1e1e1e;
-  --preview-shadow: 0 12px 40px rgba(0,0,0,0.6);
+  --accent-soft: #171d29;
+  --tag-bg: #223252;
+  --tag-text: #c9d8f5;
+  --tag-blue-bg: #223252;
+  --tag-blue-text: #c9d8f5;
+  --preview-bg: #171d29;
+  --preview-shadow: 0 12px 40px rgba(0,0,0,0.55);
   --glass-shadow: 0 8px 32px rgba(0, 0, 0, 0.4), 0 2px 8px rgba(0, 0, 0, 0.2);
   --shadow-sm: 0 1px 3px rgba(0,0,0,0.4);
 }
@@ -77,7 +78,7 @@ html { scroll-behavior: smooth }
 body {
   font-family: var(--font-sans);
   font-size: 17px;
-  font-weight: 300;
+  font-weight: 400;
   line-height: 1.7;
   color: var(--text);
   background:
@@ -482,7 +483,7 @@ p, h1, h2, h3, h4, li, span, strong, td, th, em, div { color: var(--text) }
   background: var(--card-bg);
   border: 1px solid var(--divider);
 }
-html[data-theme="dark"] .pub-thumb { background: #2a2a2e }
+html[data-theme="dark"] .pub-thumb { background: #171d29 }
 .pub-thumb img {
   width: 100%; height: 100%;
   object-fit: cover;
@@ -512,7 +513,7 @@ html[data-theme="dark"] .pub-thumb { background: #2a2a2e }
 }
 .pub-authors {
   font-size: 14.5px;
-  font-weight: 300;
+  font-weight: 400;
   margin-bottom: 2px;
 }
 .pub-authors em {
@@ -546,7 +547,7 @@ html[data-theme="dark"] .pub-thumb { background: #2a2a2e }
   display: none;
   font-size: 13.5px;
   color: var(--text-light);
-  font-weight: 300;
+  font-weight: 400;
   line-height: 1.7;
   margin-top: 10px;
   padding: 10px 14px;
@@ -603,7 +604,7 @@ html[data-theme="dark"] .pub-abstract { background: rgba(255,255,255,0.03) }
 .exp-date { font-size: 13px; color: var(--text-light); font-family: var(--font-serif); }
 .exp-role { font-family: var(--font-serif); font-size: 15px; color: var(--accent); font-weight: 700; margin: 1px 0 2px }
 .exp-advisor { font-family: var(--font-serif); font-size: 14px; color: var(--text); margin-bottom: 4px }
-.exp-desc { font-family: var(--font-sans); font-size: 14.5px; color: var(--text-light); font-weight: 300; line-height: 1.65 }
+.exp-desc { font-family: var(--font-sans); font-size: 14.5px; color: var(--text-light); font-weight: 400; line-height: 1.65 }
 
 /* ---------- Education ---------- */
 .edu-item {
@@ -618,7 +619,7 @@ html[data-theme="dark"] .pub-abstract { background: rgba(255,255,255,0.03) }
 .edu-icon { font-size: 28px }
 .edu-body { flex: 1 }
 .edu-name { font-weight: 500; font-size: 15px }
-.edu-deg { font-size: 14.5px; color: var(--text-light); font-weight: 300 }
+.edu-deg { font-size: 14.5px; color: var(--text-light); font-weight: 400 }
 .edu-meta { font-size: 12px; color: var(--text-light); font-family: var(--font-serif); }
 
 /* ---------- News ---------- */
@@ -638,7 +639,7 @@ html[data-theme="dark"] .pub-abstract { background: rgba(255,255,255,0.03) }
   white-space: nowrap;
   padding-right: 12px;
 }
-.news-table .desc { font-weight: 300 }
+.news-table .desc { font-weight: 400 }
 .news-table .desc strong { font-weight: 500 }
 
 /* ---------- Blog/Thoughts Posts ---------- */
@@ -659,7 +660,7 @@ html[data-theme="dark"] .pub-abstract { background: rgba(255,255,255,0.03) }
   font-size: 14px;
   color: var(--text-light);
   margin-top: 4px;
-  font-weight: 300;
+  font-weight: 400;
   line-height: 1.6;
 }
 
@@ -667,7 +668,7 @@ html[data-theme="dark"] .pub-abstract { background: rgba(255,255,255,0.03) }
 .awards-list { list-style: none; padding: 0; margin-top: 8px }
 .awards-list li {
   font-size: 14.5px;
-  font-weight: 300;
+  font-weight: 400;
   padding: 4px 0 4px 18px;
   position: relative;
   line-height: 1.7;
@@ -714,7 +715,7 @@ html[data-theme="dark"] .pub-abstract { background: rgba(255,255,255,0.03) }
   color: var(--text);
   font-family: inherit;
   font-size: 14px;
-  font-weight: 300;
+  font-weight: 400;
   transition: border-color .2s;
   outline: none;
 }
@@ -878,7 +879,7 @@ html[data-theme="dark"] .cmd-header input { caret-color: var(--accent) }
   color: var(--text);
   font-family: var(--font-sans);
   font-size: 15px;
-  font-weight: 300;
+  font-weight: 400;
   line-height: 1.2;
 }
 .cmd-header input::placeholder {
@@ -999,7 +1000,7 @@ html[data-theme="dark"] .cmd-header input { caret-color: var(--accent) }
 .blog-card-desc {
   font-size: 13.5px;
   color: var(--text-light);
-  font-weight: 300;
+  font-weight: 400;
   line-height: 1.65;
   max-width: 680px;
 }

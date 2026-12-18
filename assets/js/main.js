@@ -31,7 +31,7 @@ if (!document.querySelector('script[data-mathjax]')) {
 const html = document.documentElement;
 const toggleBtn = document.getElementById('light-toggle');
 
-function setTheme(t) {
+function setTheme(t, remember) {
   html.setAttribute('data-theme', t);
   if (toggleBtn) {
     toggleBtn.innerHTML = t === 'dark'
@@ -39,14 +39,18 @@ function setTheme(t) {
       : '<i class="fa-solid fa-moon"></i>';
     toggleBtn.setAttribute('aria-label', `Switch to ${t === 'dark' ? 'light' : 'dark'} theme`);
   }
-  localStorage.setItem('theme', t);
+  if (remember) { try { localStorage.setItem('theme', t); } catch (e) { /* the choice lasts for this visit */ } }
 }
 
-const saved = localStorage.getItem('theme');
-setTheme(saved === 'dark' ? 'dark' : 'light');
+let saved = null;
+try { saved = localStorage.getItem('theme'); } catch (e) { /* storage blocked */ }
+const systemDark = window.matchMedia('(prefers-color-scheme: dark)');
+// a reader's own choice wins; otherwise follow the device
+setTheme(saved === 'dark' || saved === 'light' ? saved : (systemDark.matches ? 'dark' : 'light'));
+systemDark.addEventListener('change', e => { if (!saved) setTheme(e.matches ? 'dark' : 'light'); });
 
 if (toggleBtn) {
-  toggleBtn.onclick = () => setTheme(html.dataset.theme === 'dark' ? 'light' : 'dark');
+  toggleBtn.onclick = () => { saved = html.dataset.theme === 'dark' ? 'light' : 'dark'; setTheme(saved, true); };
 }
 
 // ==========================================
