@@ -1,0 +1,5 @@
+# Keep the writing skills and pre-idea notes in the repository only; they are not part of the website.
+exclude:
+  - skills
+  - before-an-idea
+  - README.md
