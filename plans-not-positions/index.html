@@ -1,0 +1,453 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Plans, Not Positions</title>
+<meta name="description" content="Discrete Step Codes: a compact, editable text latent with one gist code per answer and one trace code per step.">
+<meta property="og:title" content="Plans, Not Positions: Discrete Step Codes as Compact, Editable Text Latents">
+<meta property="og:description" content="A text latent with one code per step needs fewer bits than published concept latents and can be edited one step at a time.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&family=JetBrains+Mono:wght@400;700&display=swap">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.11/katex.min.css">
+<link rel="stylesheet" href="static/style.css">
+<link rel="icon" href="static/mark.svg" type="image/svg+xml">
+<script>try { const t = localStorage.getItem("theme"); if (t === "light" || t === "dark") document.documentElement.dataset.theme = t; } catch (e) {}</script>
+</head>
+<body>
+
+<nav aria-label="Sections"><div><div class="navlinks">
+  <a href="#top">Plans, Not Positions</a>
+  <a href="#abstract">Abstract</a>
+  <a href="#memory">Memory</a>
+  <a href="#method">Method</a>
+  <a href="#notation">Notation</a>
+  <a href="#questions">Questions</a>
+  <a href="#experiments">Experiments</a>
+  <a href="#discussion">Discussion</a>
+  <a href="#afterword">Afterword</a>
+  <a href="#code">Code</a>
+  <a href="#models">Models</a>
+  <a href="#cite">Cite</a>
+</div>
+  <button type="button" class="theme" id="theme-toggle" aria-label="Switch to dark theme"><svg class="moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></svg><svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg></button>
+</div></nav>
+
+<header id="top">
+  <svg class="mark" viewBox="0 0 60 40" aria-hidden="true"><rect x="4" y="2" width="52" height="7" rx="2" fill="var(--brand)"/><rect x="4" y="13" width="7" height="7" rx="1.5" fill="var(--s0)" opacity="0.45"/><rect x="13" y="13" width="7" height="7" rx="1.5" fill="var(--s0)" opacity="0.72"/><rect x="22" y="13" width="7" height="7" rx="1.5" fill="var(--s0)" opacity="0.99"/><rect x="31" y="13" width="7" height="7" rx="1.5" fill="var(--s0)" opacity="0.63"/><rect x="40" y="13" width="7" height="7" rx="1.5" fill="var(--s0)" opacity="0.90"/><rect x="49" y="13" width="7" height="7" rx="1.5" fill="var(--s0)" opacity="0.54"/><rect x="4" y="22" width="7" height="7" rx="1.5" fill="var(--s1)" opacity="0.54"/><rect x="13" y="22" width="7" height="7" rx="1.5" fill="var(--s1)" opacity="0.81"/><rect x="22" y="22" width="7" height="7" rx="1.5" fill="var(--s1)" opacity="0.45"/><rect x="31" y="22" width="7" height="7" rx="1.5" fill="var(--s1)" opacity="0.72"/><rect x="40" y="22" width="7" height="7" rx="1.5" fill="var(--s1)" opacity="0.99"/><rect x="49" y="22" width="7" height="7" rx="1.5" fill="var(--s1)" opacity="0.63"/><rect x="4" y="31" width="7" height="7" rx="1.5" fill="var(--s2)" opacity="0.63"/><rect x="13" y="31" width="7" height="7" rx="1.5" fill="var(--s2)" opacity="0.90"/><rect x="22" y="31" width="7" height="7" rx="1.5" fill="var(--s2)" opacity="0.54"/><rect x="31" y="31" width="7" height="7" rx="1.5" fill="var(--s2)" opacity="0.81"/><rect x="40" y="31" width="7" height="7" rx="1.5" fill="var(--s2)" opacity="0.45"/><rect x="49" y="31" width="7" height="7" rx="1.5" fill="var(--s2)" opacity="0.72"/></svg>
+  <h1>Plans, Not Positions<span>Discrete Step Codes as Compact, Editable Text Latents</span></h1>
+  <div class="authors">
+    <div><b>Mohit Joshi<sup>†‡*</sup></b><small><sup>†</sup>Indian AI Research Organisation, India</small><small><sup>‡</sup>Bubbllabs</small></div>
+    <div><b>Soumyadeep Nag<sup>§</sup></b><small><sup>§</sup>Indian Statistical Institute, Kolkata, India</small></div>
+    <div><b>Vasu Sharma<sup>¶</sup></b><small><sup>¶</sup>Carnegie Mellon University, USA</small></div>
+    <div><b>Amit Sheth<sup>†</sup></b><small><sup>†</sup>Indian AI Research Organisation, India</small></div>
+  </div>
+  <p class="corresponding"><sup>*</sup>Corresponding author: <a href="mailto:mpjoshi2425@gmail.com">mpjoshi2425@gmail.com</a></p>
+  <div class="links">
+    <a id="paper-link" href="static/paper.pdf"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M6 2h8l5 5v15H6z"/><path d="M14 2v5h5M9 13h7M9 17h7"/></svg>Paper</a>
+    <a href="https://github.com/mhtjsh/plans-not-positions"><svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 0a8 8 0 0 0-2.53 15.59c.4.07.55-.17.55-.38l-.01-1.49c-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82a7.4 7.4 0 0 1 4 0c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48l-.01 2.2c0 .21.15.46.55.38A8 8 0 0 0 8 0Z"/></svg>Code</a>
+    <a href="https://huggingface.co/tbhmohit"><img src="static/hf-logo.svg" alt="">Models</a>
+    <a href="https://github.com/mhtjsh/plans-not-positions/blob/main/guides/reproduce.md"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 12a8 8 0 1 0 3-6.2M4 4v5h5"/></svg>Reproduce</a>
+    <a href="#cite"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M8 4H5v16h3M16 4h3v16h-3M10 9h4M10 15h4"/></svg>BibTeX</a>
+  </div>
+</header>
+
+<section class="editor-band" aria-labelledby="edit-title">
+  <div class="editor">
+    <div class="side">
+      <h2 id="edit-title">Change one step. Only that step is rewritten.</h2>
+      <p>This answer is stored as a gist code and one small trace code per step. Pick a new value for a step: its trace code is encoded again from the edited step, every other code stays, and the model decodes the whole answer. The other steps cannot change, because the decoder never shows them this code.</p>
+      <div class="tabs" id="edit-examples" role="group" aria-label="Example"></div>
+      <p class="outcome" id="edit-outcome" aria-live="polite"></p>
+    </div>
+    <div class="sheet">
+      <div><span class="label">Problem, arithmetic modulo 23</span><p class="prompt" id="edit-prompt"></p></div>
+      <div><span class="label">Gist code: 32 symbols for the whole answer</span><div class="gist" id="edit-gist"></div></div>
+      <div id="edit-steps" style="display:grid;gap:10px"></div>
+      <span class="label">Decoded by the released model; all 23 values of every step were run in advance.</span>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="abstract"><div class="wrap">
+  <p class="eyebrow">Abstract</p>
+  <h2>What should one symbol of a text latent describe?</h2>
+  <div class="two">
+    <p>Concept models generate text by first writing a compact latent that fixes the content of an answer and then decoding it. They are judged by the text the whole system generates, and the latent itself is rarely measured. We measure how many bits a latent needs to reach a task's score, what one of its symbols describes, and whether changing a symbol changes only what it describes.</p>
+    <p>We also introduce Discrete Step Codes (DiSC): a gist code for the whole answer and one small trace code per step, learned by reconstruction through a decoder that writes all steps in parallel. To reach DiSC's score, NCM needs more bits on all three tasks and Cola-DLM's VAE on two of them; SONAR never reaches it on derivations or stories. From the prompt, two planners must predict the codes. There the system trails autoregressive models: the codes are easy to decode and hard to predict.</p>
+  </div>
+</div></section>
+
+<section class="band memory-band" id="memory"><div class="wrap">
+  <p class="eyebrow">Motivation</p>
+  <h2>The idea comes from how people remember an episode</h2>
+  <p class="lede">You keep the gist of a day, and one trace for each event in it. The gist outlasts the details, and each event is rebuilt from its trace. DiSC stores an answer the same way: one gist code for the whole, one trace code per step for what the gist leaves open.</p>
+  <figure><a class="art" href="static/figures/memory.svg"><img src="static/figures/memory.svg" alt="Episodic memory on the left and Discrete Step Codes on the right, joined by five links: encode the whole, keep it distinct, keep the gist, keep what the gist does not predict, rebuild each unit from its trace." width="1000" height="548" loading="lazy"></a><figcaption>Read each band across. The story is a real TinyStories-Instruct example; the pictograms and the network are illustrative. Brain: Gray&rsquo;s Anatomy (1918), Fig. 739, public domain.</figcaption></figure>
+  <div class="scroll"><table class="links-table" style="min-width:760px">
+    <thead><tr><th>Link</th><th>Episodic memory</th><th>DiSC</th><th>What we measured</th></tr></thead>
+    <tbody>
+      <tr><td>i</td><td>An experience is cut into events</td><td>An answer is cut into steps, with one trace code for each</td><td>Codes on steps rebuild <b>47.9%</b> of derivations, codes on position chunks <b>17.2%</b>; on stories they tie</td></tr>
+      <tr><td>ii</td><td>An episode is stored as one whole, distinct from similar ones</td><td>The gist code learns to restate the whole answer and to tell it apart from the others in the batch</td><td class="quiet">training objective; no prediction tested</td></tr>
+      <tr><td>iii</td><td>The gist outlasts the details</td><td>The gist code is nested: its first slots carry what identifies the answer</td><td class="quiet">training objective; no prediction tested</td></tr>
+      <tr><td>iv</td><td>A trace holds what the schema does not predict</td><td>A trace code helps only with what the gist code and the prompt leave open about its step</td><td class="quiet">training objective; no prediction tested</td></tr>
+      <tr><td>v</td><td>One system rebuilds remembered and imagined events</td><td>One decoder writes from encoded and from planned codes</td><td>A story sentence whose trace code is swapped follows the donor in <b>94.4%</b> of pairs; the others cannot change, by design</td></tr>
+    </tbody></table></div>
+  <p class="aside">The analogy motivated the design and is not evidence for it. It stops in three places: recall runs event by event while our decoder writes all steps at once; biological traces are sparse groups of neurons while ours are symbols of fixed size; and memory interleaves its stages over a lifetime while ours run once, in order.</p>
+</div></section>
+
+<section class="band" id="method"><div class="wrap">
+  <p class="eyebrow">Method</p>
+  <h2>One gist code per answer, one trace code per step</h2>
+  <p class="lede">The model trains in three stages, each on the frozen output of the one before. At inference, the planners take the encoders' place.</p>
+  <figure><a class="art" href="static/figures/method.svg"><img src="static/figures/method.svg" alt="Training in three stages: the gist code, the trace codes with the step decoder, and the two planners that write both codes from the prompt." width="1000" height="454" loading="lazy"></a><figcaption>The tokens are a real iGSM answer; masks and code chips are illustrative. The <a href="#setup">full pipeline</a> with every module size is below.</figcaption></figure>
+  <div class="three">
+    <div><h3>Stage 0: the gist code</h3><p>An encoder reads prompt and answer, and 16 nested slots of two symbols condense them into 319 bits. Training lets the code take in everything first and then keep what rebuilds the answer. Trained together with a decoder from the start, it collapsed to a handful of distinct codes.</p></div>
+    <div><h3>Stage 1: trace codes and decoder</h3><p>Every step gets eight nested slots. The decoder attends only inside a step, so all steps are written in the same calls. Masked reconstruction is the loss, with a small penalty that keeps the quantiser's inputs from collapsing; there is no codebook, commitment or rate term.</p></div>
+    <div><h3>Stage 2: planners</h3><p>From the prompt, a gist planner writes the gist code in six calls. A trace planner then fills in four slots of every step's code by masked diffusion, committing each symbol it is at least 90% sure of.</p></div>
+  </div>
+  <div class="equations">
+    <div><h3>Stage 1 loss</h3>
+      <div class="scroll">\[ \mathcal{L}_{\mathrm{rec}} = \mathbb{E}_{m,k,M}\Big[-\tfrac{1}{|M|}\sum_{i\in M} \log p_D\big(y_i \mid \tilde{\mathbf y},\ \operatorname{sg}[\mathbf g_{\le m}],\ \mathbf z_{b(i),\le k},\ \mathbf x\big)\Big] + \mathcal{L}_{\mathrm{guard}} \]</div>
+      <p>The decoder already has the gist code and the prompt, so a trace code earns reward only for what those leave open about its own step \(b(i)\). The depths \(m\) and \(k\) are drawn per example, so one model can be read at every code size.</p></div>
+    <div><h3>Rate of the planners</h3>
+      <div class="scroll">\[ R = -\log_2 \pi_{\mathbf g}(\mathbf g \mid \mathbf x) - \log_2 \pi_{\mathbf z}(\mathbf z \mid \mathbf g, \mathbf x) \]</div>
+      <p>The bits the planners spend to write the plan of an answer. The second term is the upper bound that the masked diffusion objective gives.</p></div>
+  </div>
+  <div class="finding">
+    <div><h3>Steps exchange information in one place</h3><p>The decoder's attention stays inside a step, and its memory holds only that step's trace code plus what all steps share: the gist code and the prompt. Only the trace planner attends across steps. That is why one code edits one step, and why the planners are where generation can go wrong.</p></div>
+    <figure><a class="art" href="static/figures/attention.svg"><img src="static/figures/attention.svg" alt="Attention masks: the decoder is block diagonal over steps, the trace planner attends across all steps." width="800" height="429" loading="lazy"></a><figcaption>Rows are queries, columns are keys, colour marks the step. Red outlines: attention between steps.</figcaption></figure>
+  </div>
+</div></section>
+
+<section class="band panel-band" id="notation"><div class="wrap">
+  <p class="eyebrow">Notation</p>
+  <h2>The symbols used on this page and in the paper</h2>
+  <div class="scroll"><table style="min-width:600px">
+    <thead><tr><th>Symbol</th><th>Meaning</th></tr></thead>
+    <tbody>
+      <tr><td>\(\mathbf x,\ \mathbf y\)</td><td>prompt, answer; \(\tilde{\mathbf y}\) is the answer with the positions \(M\) masked</td></tr>
+      <tr><td>\(B,\ L\)</td><td>the answer is a grid of \(B\) step slots of \(L\) positions; a step is a derivation step or a story sentence; an XSum summary is one sentence, so there a row is a run of 16 tokens</td></tr>
+      <tr><td>\(\mathbf g\)</td><td>gist code of the whole answer: 16 slots &times; 2 symbols, 319 bits; readers see its first \(m\) slots</td></tr>
+      <tr><td>\(\mathbf z_b\)</td><td>trace code of step \(b\): 8 slots &times; 2 symbols; \(k\) is the number of slots the decoder reads, 4 in the main results</td></tr>
+      <tr><td>FSQ symbol</td><td>four numbers rounded to 8, 5, 5 and 5 levels: 1,000 values, 9.97 bits</td></tr>
+      <tr><td>\(E,\ R_{\mathbf g},\ R_{\mathbf z}\)</td><td>the answer encoder and the two resamplers that condense its states into the gist code and the trace codes</td></tr>
+      <tr><td>\(D\)</td><td>the decoder that writes every step in parallel; <i>local</i> if a step reads only its own trace code, <i>shared</i> if it reads all of them</td></tr>
+      <tr><td>\(\pi_{\mathbf g},\ \pi_{\mathbf z}\)</td><td>gist planner and trace planner, which write the codes from the prompt</td></tr>
+      <tr><td>encoded, planned</td><td>codes computed from the reference answer, and codes written by the planners</td></tr>
+      <tr><td>bits</td><td>entropy-coded size of a latent, with one symbol table per slot fitted on 2,048 training answers</td></tr>
+      <tr><td>sequential calls</td><td>forward passes that must run one after another to produce one answer</td></tr>
+    </tbody></table></div>
+</div></section>
+
+<section class="band" id="families"><div class="wrap">
+  <p class="eyebrow">A unified view</p>
+  <h2>Where DiSC differs from other ways to write text</h2>
+  <p class="lede">What separates these models is what one decision attaches to: a token, a run of positions, a sentence or a step.</p>
+  <div class="scroll"><table style="min-width:960px">
+    <thead><tr><th>Method</th><th>One decision describes</th><th>How the answer is generated</th><th>Values</th><th>Trained for rate</th><th>Decoder reads the prompt</th><th class="n">Calls per iGSM answer</th></tr></thead>
+    <tbody>
+      <tr><td>Autoregressive</td><td>the next token</td><td>\(\prod_i p(y_i \mid y_{&lt;i}, \mathbf x)\)</td><td class="quiet">no latent</td><td></td><td></td><td class="n">112</td></tr>
+      <tr><td>Masked diffusion</td><td>several tokens at once</td><td>\(\prod_t p(\mathbf y_{M_t} \mid \mathbf y_{M_{&lt;t}}, \mathbf x)\)</td><td class="quiet">no latent</td><td></td><td></td><td class="n">15 to 60</td></tr>
+      <tr><td>Cola-DLM</td><td>one token</td><td>\(p(\mathbf z \mid \mathbf x)\, p(\mathbf y \mid \mathbf z)\)</td><td>continuous</td><td>&#10003;</td><td>&#10003;</td><td class="n quiet">latent only</td></tr>
+      <tr><td>Large Concept Model (SONAR)</td><td>one sentence</td><td>\(\prod_s p(\mathbf e_s \mid \mathbf e_{&lt;s}, \mathbf x)\, p(\mathbf y_s \mid \mathbf e_s)\)</td><td>continuous</td><td>&#10007;</td><td>&#10007;</td><td class="n quiet">latent only</td></tr>
+      <tr><td>NCM</td><td>a run of positions, at 12 scales</td><td>\(\prod_l p(\mathbf c_l \mid \mathbf c_{&lt;l}, \mathbf x)\, p(\mathbf y \mid \mathbf c)\)</td><td>discrete</td><td>&#10007;</td><td>&#10007;</td><td class="n">12</td></tr>
+      <tr class="us"><td>DiSC (ours)</td><td>the answer (gist), one step (trace)</td><td>\(\pi_{\mathbf g}(\mathbf g \mid \mathbf x)\, \pi_{\mathbf z}(\mathbf z \mid \mathbf g, \mathbf x)\, p_D(\mathbf y \mid \mathbf g, \mathbf z, \mathbf x)\)</td><td>discrete</td><td>&#10007;</td><td>&#10003;</td><td class="n">28</td></tr>
+    </tbody></table></div>
+  <figure><a class="art" href="static/figures/paradigms.svg"><img src="static/figures/paradigms.svg" alt="Autoregressive, masked diffusion, Cola-DLM, Large Concept Model, NCM and DiSC writing the same two-step answer." width="1000" height="449" loading="lazy"></a><figcaption>The same two-step answer in every column. Dashed frames: we measure these two latents and do not run their generators.</figcaption></figure>
+</div></section>
+
+<section class="band panel-band" id="questions"><div class="wrap">
+  <p class="eyebrow">Key findings</p>
+  <h2>Four questions about a text latent, read on three tasks</h2>
+  <p class="lede">Three tasks that differ in how much the prompt fixes: grade-school derivations (iGSM), instructed stories (TinyStories-Instruct) and news summaries (XSum). The first three questions are read from codes of the reference answer, the last from the prompt alone.</p>
+  <div class="cards">
+    <a href="#rq1"><span class="rq">RQ1</span><b>How many bits does a latent need to reach a task's score?</b><p>Ours needs fewer than NCM's on every task and than Cola-DLM's on two of three.</p><span class="thumb"><img src="static/figures/bits.svg" alt="" loading="lazy"></span></a>
+    <a href="#rq2"><span class="rq">RQ2</span><b>What should one symbol describe?</b><p>On derivations, a step. On stories, steps and positions end level.</p><span class="thumb"><img src="static/figures/layouts_depth.svg" alt="" loading="lazy"></span></a>
+    <a href="#rq3"><span class="rq">RQ3</span><b>Does changing one symbol change only what it describes?</b><p>In DiSC yes, and the edited step follows its code.</p><span class="thumb"><img src="static/figures/swaps.svg" alt="" loading="lazy"></span></a>
+    <a href="#rq4"><span class="rq">RQ4</span><b>Can the codes be written from the prompt?</b><p>Partly. The planners limit quality, not the decoder.</p><span class="thumb"><img src="static/figures/prompt.svg" alt="" loading="lazy"></span></a>
+  </div>
+
+  <article class="finding" id="rq1">
+    <div>
+      <h3><span class="rq">RQ1</span>How many bits a latent needs to reach our score</h3>
+      <div class="big" id="rate-big"></div>
+      <p>Every latent is decoded from the encoding of the reference answer and sized by the same entropy coder.</p>
+      <ul>
+        <li>NCM needs 12.7, 4.2 and 1.89 times our bits on derivations, stories and summaries.</li>
+        <li>Cola-DLM's released VAE, with the prompt its decoder reads, needs 4.9 and 2.7 times our bits, and is level on summaries.</li>
+        <li>SONAR paraphrases, so it never reaches our score on derivations or stories.</li>
+        <li>VAEs trained with a rate penalty on our data (dashed) are smaller than our codes on two of the three tasks; our codes have no rate term. A lossless code of the answer's own tokens is smaller than every published latent and than ours: a latent is a set of decisions to predict, not a way to store text.</li>
+      </ul>
+    </div>
+    <div class="chart">
+      <div class="tabs" id="rate-tabs" role="group" aria-label="Task"></div>
+      <svg id="rate-chart" role="img" aria-label="Task score against entropy-coded bits for six latents"></svg>
+    </div>
+  </article>
+
+  <article class="finding" id="rq2">
+    <div>
+      <h3><span class="rq">RQ2</span>On derivations, regions on steps beat regions on positions</h3>
+      <div class="big">47.9%<small>of derivations rebuilt with codes on steps, against 17.2% with codes on fixed runs of positions: same model, same bits</small></div>
+      <ul>
+        <li>On the same 384 problems, 119 are solved only with step regions and 1 only with position chunks.</li>
+        <li>Telling the position model where steps end barely helps (18.0%). Reading neighbouring codes ends at 26.0%, in a run that was ahead mid-training and then fell. Random segments with the steps' own lengths close most of the gap with four code slots (41.9%) and none of it with one or two.</li>
+        <li>Only step regions work with one or two code slots, and only they write well-formed steps.</li>
+        <li>On stories the two layouts end level (89.1% and 85.8%); one-sentence summaries cannot test the question.</li>
+      </ul>
+    </div>
+    <div class="chart">
+      <div class="tabs" id="control-tabs" role="group" aria-label="Trace slots per region"></div>
+      <div id="control-bars"></div>
+      <p class="label">iGSM solution accuracy from encoded codes, no gist code, 384 problems. One seed per layout. Malformed: written steps that cannot be parsed.</p>
+    </div>
+  </article>
+
+  <article class="finding" id="rq3">
+    <div>
+      <h3><span class="rq">RQ3</span>A trace code is a decision its step follows</h3>
+      <div class="big">90.5%<small>of edited derivation steps write the new value, although the prompt and the gist code still say the old one</small></div>
+      <ul>
+        <li>In our decoder a step reads only its own trace code, so the other steps cannot change. That part is by design; how often the edit is followed is measured.</li>
+        <li>In NCM at our size, replacing the codes inside a sentence makes it follow in 64.8% of story pairs, and replacing every code that overlaps it in 95.8%, but then only 10.2% of the other sentences stay as they were.</li>
+        <li>A one-sentence summary lives mostly in its gist code, so its trace codes move little (13.9%).</li>
+      </ul>
+      <p><a href="#edit-title">Try an edit</a> on a real derivation at the top of the page.</p>
+    </div>
+    <div class="chart">
+      <div class="tabs" id="swap-tabs" role="group" aria-label="Task"></div>
+      <div id="swap-bars"></div>
+      <p class="label" id="swap-note"></p>
+    </div>
+  </article>
+
+  <article class="finding" id="rq4">
+    <div>
+      <h3><span class="rq">RQ4</span>From the prompt, the planners limit quality</h3>
+      <div class="big">82.3%<small>of wrongly planned derivation steps become right when their one trace code is replaced by the encoded one</small></div>
+      <ul>
+        <li>DiSC is close to a masked diffusion model of its size on derivations and behind it on stories and summaries.</li>
+        <li>It is behind autoregressive models on all three tasks, in a quarter of their sequential calls on derivations.</li>
+        <li>The decoder is not the limit: from encoded codes it solves 73.2% of derivations.</li>
+      </ul>
+    </div>
+    <div class="chart">
+      <div class="tabs" id="prompt-tabs" role="group" aria-label="Task"></div>
+      <div id="prompt-bars"></div>
+      <p class="label">Task score from the prompt alone, mean of two seeds (one for the MDLM sampler), with sequential network calls per answer.</p>
+    </div>
+  </article>
+</div></section>
+
+<section class="band" id="depth"><div class="wrap">
+  <p class="eyebrow">Try it</p>
+  <h2>Read the same answer at every code depth</h2>
+  <p class="lede">With the gist code alone the decoder keeps the outline and guesses the details. Each extra trace slot pins down more of every step.</p>
+  <div class="reader">
+    <div class="controls">
+      <div class="tabs" id="depth-tasks" role="group" aria-label="Task"></div>
+      <div class="tabs" id="depth-examples" role="group" aria-label="Example"></div>
+    </div>
+    <div class="controls">
+      <label for="depth-slider">Trace slots per step</label>
+      <input type="range" id="depth-slider" min="0" max="4" step="1" value="1">
+      <strong id="depth-value" aria-live="polite"></strong>
+    </div>
+    <div class="both">
+      <div><span class="label">Decoded from the codes; marked words are not in the reference</span><p id="depth-text"></p></div>
+      <div><span class="label">Reference answer</span><p id="depth-reference"></p></div>
+    </div>
+  </div>
+</div></section>
+
+<section class="band panel-band" id="experiments"><div class="wrap">
+  <p class="eyebrow">Detailed experiments</p>
+  <h2>Every result figure of the paper, by question</h2>
+  <p class="lede">Open a block to see its figures, and click a figure for full size. The paper and its appendix give every number.</p>
+  <div>
+    <details open><summary><span class="rq">RQ1</span>Bits each latent needs to reach our score</summary>
+      <figure><a class="art" href="static/figures/bits.svg"><img src="static/figures/bits.svg" alt="Task score against entropy-coded bits for DiSC, NCM, Cola-DLM and SONAR on three tasks." width="1000" height="310" loading="lazy"></a><figcaption>Task score against bits for the published latents. The dotted line is our score with four trace slots. Up and to the left is better.</figcaption></figure></details>
+    <details><summary><span class="rq">RQ1</span>Latents trained for rate on our data</summary>
+      <figure><a class="art" href="static/figures/rate.svg"><img src="static/figures/rate.svg" alt="The same axes for VAEs trained with a KL penalty, one latent per token or per step." width="1000" height="310" loading="lazy"></a><figcaption>The same recipe trained here with one latent per token or one per step. On derivations the smallest latent is attached to steps: 0.58 times our bits.</figcaption></figure></details>
+    <details><summary><span class="rq">RQ1</span>Token accuracy and ROUGE-L by bits</summary>
+      <figure><a class="art" href="static/figures/reconstruction.svg"><img src="static/figures/reconstruction.svg" alt="Token accuracy and ROUGE-L of the reconstruction against bits." width="1000" height="309" loading="lazy"></a><figcaption>On stories, NCM needs 3.0 times our bits for the same ROUGE-L, and 2.1 times the bits of our model without access to the prompt.</figcaption></figure></details>
+    <details><summary><span class="rq">RQ1</span>Every system and every level over the full range</summary>
+      <figure><a class="art" href="static/figures/all_readings.svg"><img src="static/figures/all_readings.svg" alt="Every reading of every system over the full range of bits and calls." width="1000" height="1067" loading="lazy"></a><figcaption>All systems and levels, including NCM beyond our largest latent and the systems that need more calls or bits than ours.</figcaption></figure></details>
+    <details><summary><span class="rq">RQ2</span>Five layouts with the model and the bits fixed</summary>
+      <p>iGSM, encoded codes, no gist code. Random segments keep the steps' lengths in shuffled order; overlapping chunks also read both neighbours' codes; told boundaries also receive the step index of every position.</p>
+      <figure><a class="art" href="static/figures/layouts_training.svg"><img src="static/figures/layouts_training.svg" alt="Task score over training for step regions and position chunks on derivations and stories, and the 319-bit comparison on summaries." width="1000" height="291" loading="lazy"></a><figcaption>Score at every judged checkpoint with 95% intervals; diamonds mark the final ones. The overlapping-chunks run was unstable: ahead of step regions mid-training, it fell back before its learning rate began to decay.</figcaption></figure></details>
+    <details><summary><span class="rq">RQ2</span>Steps against positions at every code depth</summary>
+      <figure><a class="art" href="static/figures/layouts_depth.svg"><img src="static/figures/layouts_depth.svg" alt="Step regions against position chunks at code depths 1, 2, 4 and 8 on derivations and stories." width="1000" height="329" loading="lazy"></a><figcaption>Above each pair: problems solved only with step regions against only with position chunks.</figcaption></figure></details>
+    <details><summary><span class="rq">RQ3</span>Swapping one sentence's codes, DiSC against NCM</summary>
+      <figure><a class="art" href="static/figures/swaps.svg"><img src="static/figures/swaps.svg" alt="Share of other regions unchanged and share of edited regions that follow the donor, for DiSC and NCM." width="1000" height="323" loading="lazy"></a><figcaption>One region&rsquo;s codes replaced by those of another example: 378 story pairs and 373 summary pairs, 95% intervals.</figcaption></figure></details>
+    <details><summary><span class="rq">RQ3</span>When every step may read every trace code</summary>
+      <div class="finding"><div><p>Steps of one answer share names. A step written in parallel from its own code cannot see the variable letters other steps chose, and 77 of 106 failed answers used a letter that no step defined.</p><p>Letting the decoder read all trace codes (the shared variant) rebuilds 89.6% of derivations against 73.2%, with the same codes and bits. The price is locality: one edit then changes 7% of the other story sentences.</p></div>
+      <figure><a class="art" href="static/figures/shared_decoder.svg"><img src="static/figures/shared_decoder.svg" alt="Solution accuracy by answer length for the local and the shared decoder." width="700" height="516" loading="lazy"></a><figcaption>Solution accuracy from encoded codes by answer length, 95% intervals.</figcaption></figure></div></details>
+    <details><summary><span class="rq">RQ4</span>Score from the prompt against sequential calls</summary>
+      <figure><a class="art" href="static/figures/prompt.svg"><img src="static/figures/prompt.svg" alt="Task score from the prompt against sequential calls for every system." width="1000" height="310" loading="lazy"></a><figcaption>Filled points are means of two seeds. The star is DiSC decoded from the encoded codes, the exact plan.</figcaption></figure>
+      <p>Calls are not latency: a GPT with a key-value cache spends far less compute per answer than DiSC.</p></details>
+    <details><summary><span class="rq">RQ4</span>Deeper problems at a fixed length</summary>
+      <figure><a class="art" href="static/figures/depth.svg"><img src="static/figures/depth.svg" alt="Change in solution accuracy and calls per level of dependency depth." width="1000" height="325" loading="lazy"></a><figcaption>At a fixed number of steps, deeper problems cost no system quality, and only the masked diffusion and flat models spend more calls on them. Filled: seed 0; hollow: seed 1.</figcaption></figure></details>
+    <details id="setup"><summary>Setup: tasks, modules and training</summary>
+      <div class="tasks">
+        <div><b>iGSM</b><span>grade-school derivations</span><p>The prompt fixes every value. A step is one derivation step. Score: solution accuracy, the final value and every step right.</p></div>
+        <div><b>TinyStories-Instruct</b><span>instructed stories</span><p>The prompt fixes the required words, the features and one sentence. A step is one sentence. Score: constraint accuracy, every required word used.</p></div>
+        <div><b>XSum</b><span>news summaries</span><p>The prompt fixes the topic. The summary is one sentence, so a row holds a run of 16 tokens of it. Score: ROUGE-L against the reference.</p></div>
+      </div>
+      <p>Every number uses the same 384 dev rows per task, with 95% intervals in the paper. The test sets have not been opened.</p>
+      <figure><a class="art" href="static/figures/method_full.svg"><img src="static/figures/method_full.svg" alt="The full training pipeline with every module size, mask and loss weight." width="1000" height="579" loading="lazy"></a><figcaption>The full pipeline on iGSM. The gist encoder has 26.5M parameters, stage 1 trains 45.2M, the gist planner 17.2M and the trace planner 12.5M.</figcaption></figure>
+      <figure><a class="art" href="static/figures/blocks.svg"><img src="static/figures/blocks.svg" alt="Every transformer block: what attends to what, in which order, under which mask." width="1000" height="396" loading="lazy"></a><figcaption>Inside every block. All modules are pre-norm transformers of width 384 with 6 heads.</figcaption></figure></details>
+  </div>
+</div></section>
+
+<section class="band" id="discussion"><div class="wrap">
+  <p class="eyebrow">Discussion</p>
+  <h2>What the results say beyond the four questions</h2>
+  <article class="finding">
+    <div><h3>Codes that are easy to decode can be hard to predict</h3>
+      <p>On derivations our planners spend 163 bits to write the plan. A masked diffusion model codes the whole answer in 45.2 bits and GPT in 38.8, so at least 118 of our bits are modelling error, not information the task leaves open.</p>
+      <p>The gist planner recovers 50% of the gist code's bits from the prompt on derivations, although the prompt determines the whole answer; 11% on stories and 1% on summaries.</p></div>
+    <div class="chart"><div class="group">Bits to code one iGSM answer from the prompt</div><div id="plan-bits"></div></div>
+  </article>
+  <article class="finding">
+    <div><h3>A change does not spread to the steps that depend on it</h3>
+      <p>We changed one step of a derivation and let each system rewrite only the steps that depend on it. GPT carries the change through almost always; our trace planner rarely does. Raising its compute per call, or training the decoder on planned codes, did not help.</p></div>
+    <div class="chart"><div class="group">Dependent steps rewritten correctly, %</div><div id="dependent-bars"></div><p class="label">473 dependent steps in 306 iGSM answers.</p></div>
+  </article>
+  <div class="two">
+    <div><h3>What comes next</h3><p>A VAE with one latent per step, trained for rate, needs 0.58 times our bits on derivations. Our first attempt to charge the codes a rate emptied the slots that hold the values, so the penalty has to spare them. The second direction is planners that compute, since predicting the codes of a derivation means carrying it out; more passes per call and one step per call did not help.</p></div>
+    <div><h3>What the evidence does not cover</h3><p>The models have 45 to 90 million parameters and three tasks, and we make no claim about larger ones. Cola-DLM and SONAR are read as released, outside their training domain. The controls have one seed each. We report calls and FLOPs, not latency.</p></div>
+  </div>
+</div></section>
+
+<section class="band memory-band" id="afterword"><div class="wrap">
+  <p class="eyebrow">Reflections</p>
+  <h2>Afterword: what a concept model should be judged on</h2>
+  <p class="lede">Our view of the problem, in plain words. The paper has the evidence; here we say why we built DiSC and what we think the field should measure.</p>
+  <div class="afterword" id="afterword-text">
+    <div><h3><span>1</span>A concept model is a plan plus a writer</h3>
+      <p>When people write a careful answer, they decide what each step will say before they choose the words. A concept model tries to do the same. It has three parts: an encoder that turns a finished answer into a compact plan, a writer that turns a plan back into words, and a planner that has to come up with the plan from the question alone. The plan is the part that matters most. If it is right, the writer's job is easy and can be done for every step at once. If it is wrong, no writer can save it.</p></div>
+    <div><h3><span>2</span>What current systems leave out</h3>
+      <p>Today a concept model is judged by the text the whole system produces. That one score mixes two questions: is the plan any good, and can the planner produce it? A plan can be far larger than it needs to be, attached to arbitrary pieces of text, and impossible to edit, and the final score would not show it.</p>
+      <p>Cola-DLM keeps one latent per token, so its plan is as long as the answer. NCM cuts the answer into fixed runs of positions, so one code can cover the end of one step and the start of the next. SONAR keeps one vector per sentence, but its decoder paraphrases, which breaks a derivation or drops a required word. None of these papers reports how many bits its plan needs or what one symbol of it stands for. We think those questions come first.</p></div>
+    <div><h3><span>3</span>Why compression matters, and what it is measured against</h3>
+      <p>The planner has to produce every bit of the plan from the question. Every bit it must invent is a bit it can get wrong, so a plan that reaches the same quality with fewer bits is a smaller problem for the planner, and it is easier to store, inspect and edit. That is why we size every latent by the bits it needs to reach a task's score, counted the same way for every family. On that scale, the published latents we measured need up to 12.7 times as many bits as our step codes, or never reach our score; only Cola-DLM's matches ours, on news summaries.</p>
+      <p>Compression needs an honest reference. Given the question, a good autoregressive model codes a whole iGSM answer in about 39 bits; our planners spend 163. So we do not claim that a plan must be smaller than the text. The claim is narrower: among plans of a fixed size, at the same task score, a plan should be as small as it can be, and its units should be the units of meaning. Our own codes are not trained to be small at all. A variational autoencoder trained for size, with one latent per step, needed 0.58 times our bits on derivations. Compression and step units together are the direction we believe in.</p></div>
+    <div><h3><span>4</span>The analogy: how you remember a day</h3>
+      <p>Think of how you remember yesterday. You keep the gist (a morning of meetings, an evening with a friend) and, for each event, a few details the gist does not tell you: who said what, where you sat. When you tell someone about your day, you rebuild each event from its details, with the gist as context. You do not keep the day as a recording cut into ten-minute blocks. Memory research describes episodic memory this way: a gist that outlasts the details, and one trace per event that is completed into the event when you recall it.</p>
+      <p>DiSC stores an answer the same way. A gist code describes the whole answer. One trace code per step holds only what the gist and the question leave open about that step. One writer rebuilds every step from its trace. Cutting at steps instead of fixed windows is the "plans, not positions" of the title, and on derivations it decides the result: with the same model and the same bits, codes on steps rebuild 47.9% of derivations and codes on fixed runs of positions 17.2%. The analogy shaped the design; it is not evidence for it. It also stops somewhere: you recall events one after another, while our writer writes all steps at once.</p></div>
+    <div><h3><span>5</span>Quality, calls and compression, together</h3>
+      <p>There are three ways to spend effort on an answer. An autoregressive model makes one network call per token, 112 calls for an iGSM answer, and gets the best quality. A masked diffusion model makes few calls, but it fixes tokens that depend on each other in the same call without letting them see each other. A concept model decides the content first and then writes all steps in a fixed, small number of calls: 28 for DiSC on iGSM. We think concept models are worth pursuing for that middle ground, but only if the plan itself is measured and made good. We have not seen a concept-model paper report calls and plan size side by side; that is the habit we want to start.</p></div>
+    <div><h3><span>6</span>What we have not solved</h3>
+      <p>From the question alone, DiSC still trails autoregressive models on all three tasks. The writer is not the problem: given the right plan, it rebuilds 73.2% of derivations, and restoring the code of one wrongly planned step repairs that step in 82.3% of cases. The planners are. They pay several times the bits the task leaves open, and when one value in a derivation changes, they rarely carry the change to the steps that depend on it. Planners that work values out step by step, and plans trained to be small from the start, are what we are building next. Everything here is at 45 to 90 million parameters on three tasks; whether it holds at scale is open.</p></div>
+    <div class="signoff"><h3>From the authors</h3>
+      <p>We came to this work wanting to understand what a model has decided before it writes, and whether that decision can be read, measured and changed one piece at a time. DiSC is a first, small step in that direction. If you work on concept models, we ask one thing: report your latent as a plan, with its bits at a task score, its unit, and what happens when you change one symbol, next to the text your system writes. Questions and criticism are welcome at the address below.</p>
+      <p class="quiet">The authors</p></div>
+  </div>
+  <button type="button" class="fold" id="afterword-toggle" aria-controls="afterword-text" hidden>Read the full afterword</button>
+</div></section>
+
+<section class="band panel-band" id="code"><div class="wrap">
+  <p class="eyebrow">Code</p>
+  <h2>Use the code</h2>
+  <div class="two">
+    <div><h3>Install</h3>
+      <div class="copy"><pre><code class="language-bash">git clone https://github.com/mhtjsh/plans-not-positions
+cd plans-not-positions
+pip install -e .</code></pre></div>
+      <p>Python 3.10 and PyTorch 2.4 or newer. A system with its planners fits in 4 GB of GPU memory.</p>
+      <h3>Read the models of the paper</h3>
+      <div class="copy"><pre><code class="language-bash">python scripts/prepare_data.py igsm --out data/igsm
+A="--task igsm --data data/igsm --models tbhmohit/disc-igsm"
+
+# task score against entropy-coded bits, every depth
+python scripts/evaluate.py reconstruct $A
+
+# answers written from the prompt
+python scripts/evaluate.py generate $A
+
+# edit one step, repair one planned step
+python scripts/evaluate.py edit $A
+
+# any other model of the paper
+python scripts/evaluate.py reconstruct $A --model controls/position_chunks
+python scripts/evaluate.py generate $A --model baselines/gpt/seed0</code></pre></div>
+    </div>
+    <div><h3>Encode, edit, decode</h3>
+      <div class="copy"><pre><code class="language-python">import torch
+from disc import DiSC
+from disc.checkpoints import autocast
+
+disc = DiSC.from_pretrained("tbhmohit/disc-igsm")
+
+prompt = (" The number of each Hydrothermal Vent's Kingfisher equals 21"
+          " times as much as each Kingfisher's Cells. The number of each"
+          " Kingfisher's Cells equals 3."
+          " How many Kingfisher does Hydrothermal Vent have?")
+answer = (" Define Kingfisher's Cells as k; so k = 3."
+          " Define Hydrothermal Vent's Kingfisher as B;"
+          " so B = 21 * k = 21 * 3 = 17.")
+
+with torch.no_grad(), autocast():
+    latent, *_ = disc.autoencoder.encode(disc.batch([prompt], [answer]))
+    other = answer.replace("= 17.", "= 4.")
+    edited, *_ = disc.autoencoder.encode(disc.batch([prompt], [other]))
+
+    # step 2 takes the code of its edited version
+    step = torch.tensor([1], device="cuda")
+    changed = disc.replace_step(latent, step, edited)
+    print(disc.text(disc.decode(changed).tokens[0]))
+
+    # write an answer from the prompt alone
+    written = disc.generate(disc.batch([prompt]))
+    print(disc.text(written.tokens[0]))</code></pre></div>
+    </div>
+  </div>
+  <div class="solo">
+    <div><h3>Train the system</h3>
+      <div class="copy"><pre><code class="language-bash">A="--task igsm --data data/igsm --models runs/igsm"
+python scripts/train.py gist-encoder $A
+python scripts/train.py autoencoder $A
+python scripts/train.py gist-planner $A
+python scripts/train.py trace-planner $A</code></pre></div>
+      <p>The controls, the token baselines, NCM and the rate-trained VAEs train with the same script. See the <a href="https://github.com/mhtjsh/plans-not-positions/blob/main/guides/training.md">training guide</a> and the <a href="https://github.com/mhtjsh/plans-not-positions/blob/main/guides/reproduce.md">command behind every table</a>.</p></div>
+  </div>
+</div></section>
+
+<section class="band" id="models"><div class="wrap">
+  <p class="eyebrow">Release</p>
+  <h2>Released models</h2>
+  <p class="lede">Every checkpoint behind a number in the paper: both seeds of the main systems and baselines, and the one run of each control.</p>
+  <div class="scroll"><table style="min-width:620px">
+    <thead><tr><th>Repository</th><th>Contents</th><th class="n">Models</th></tr></thead>
+    <tbody>
+      <tr><td><a href="https://huggingface.co/tbhmohit/disc-igsm">disc-igsm</a></td><td>DiSC with local and shared decoder, planners, six controls, GPT, masked diffusion, NCM, VAEs</td><td class="n" data-count="igsm"></td></tr>
+      <tr><td><a href="https://huggingface.co/tbhmohit/disc-tinystories">disc-tinystories</a></td><td>the same systems on TinyStories-Instruct, three controls</td><td class="n" data-count="tinystories"></td></tr>
+      <tr><td><a href="https://huggingface.co/tbhmohit/disc-xsum">disc-xsum</a></td><td>the same systems on XSum, two controls</td><td class="n" data-count="xsum"></td></tr>
+      <tr><td><a href="https://huggingface.co/datasets/tbhmohit/igsm-2m-extra">igsm-2m-extra</a></td><td>the 2,000,000 generated training problems that extend the public iGSM set</td><td class="n">dataset</td></tr>
+    </tbody></table></div>
+  <p class="lede">The only dataset we release is the iGSM extension we generated. TinyStories-Instruct and XSum belong to their authors: a script in the repository downloads them from their public sources, and we do not redistribute them.</p>
+</div></section>
+
+<section class="band panel-band" id="cite"><div class="wrap">
+  <p class="eyebrow">Cite</p>
+  <h2>BibTeX</h2>
+  <div class="copy"><pre><code class="nohighlight">@article{joshi2026plans,
+  title   = {Plans, Not Positions: Discrete Step Codes as Compact, Editable Text Latents},
+  author  = {Joshi, Mohit and Nag, Soumyadeep and Sharma, Vasu and Sheth, Amit},
+  year    = {2026},
+  note    = {Preprint}
+}</code></pre></div>
+</div></section>
+
+<footer><div>
+  <span>Code and checkpoints: MIT licence.</span>
+  <span>Questions: <a href="mailto:mpjoshi2425@gmail.com">mpjoshi2425@gmail.com</a> or <a href="https://github.com/mhtjsh/plans-not-positions/issues">open an issue</a></span>
+</div></footer>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/highlight.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.11/katex.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.11/contrib/auto-render.min.js"></script>
+<script src="static/app.js"></script>
+</body>
+</html>
