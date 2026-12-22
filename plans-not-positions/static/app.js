@@ -136,7 +136,7 @@
       const d = results.edits[task], unit = task === "xsum" ? "clause" : "sentence";
       const rows = (i) => bar("DiSC, its trace code", d.disc[i], i ? "" : "by design", "--disc", true) + bar(`NCM, codes inside the ${unit}`, d.inside[i], "", "--ncm") + bar("NCM, every overlapping code", d.overlap[i], "", "--ncm");
       $("swap-bars").innerHTML = `<div class="group">Other ${unit}s unchanged, %</div>${rows(0)}<div class="group">Edited ${unit} follows the new code, %</div>${rows(1)}`;
-      $("swap-note").textContent = `One ${unit}'s codes replaced by those of another answer, ${d.pairs} pairs; NCM is read at the level nearest our bits.`;
+      $("swap-note").textContent = `One ${unit}'s codes replaced by those of another answer, ${d.pairs} pairs. It follows when the new text is closer to the other answer's than to its own, for NCM at the replaced positions. NCM is read at the level nearest our bits.`;
     });
   }
 

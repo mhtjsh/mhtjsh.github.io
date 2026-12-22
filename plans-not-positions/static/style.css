@@ -41,7 +41,7 @@ code, pre { font-family: var(--mono); }
 
 nav { position: sticky; top: 0; z-index: 10; background: var(--bg); border-bottom: 1px solid var(--line); }
 nav > div { max-width: 1120px; margin: 0 auto; padding: 0 16px; display: flex; align-items: center; gap: 14px; }
-nav .navlinks { flex: 1; min-width: 0; display: flex; gap: 20px; overflow-x: auto; scrollbar-width: none; }
+nav .navlinks { flex: 1; min-width: 0; display: flex; gap: 15px; overflow-x: auto; scrollbar-width: none; }
 button.theme { flex: none; width: 40px; height: 40px; display: grid; place-items: center; border-radius: 99px; color: var(--muted); background: transparent; border-color: var(--line); }
 button.theme:hover { color: var(--brand); }
 button.theme svg { width: 18px; height: 18px; grid-area: 1 / 1; }
@@ -66,6 +66,10 @@ sup { line-height: 0; }
 .links a { display: inline-flex; align-items: center; gap: 9px; min-height: 44px; padding: 0 18px; border-radius: 99px; background: var(--brand-field); color: #fff; text-decoration: none; font-weight: 600; font-size: 15.5px; }
 .links a:hover { filter: brightness(1.15); }
 .links svg, .links img { width: 20px; height: 20px; }
+
+/* the video */
+.film { padding-top: clamp(20px, 3vw, 40px); }
+.film video { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; background: #fff; border: 1px solid var(--line); border-radius: 10px; }
 
 /* the step editor */
 .editor-band { background: var(--brand-field); color: #fff; padding: clamp(24px, 3.4vw, 46px) max(5vw, 16px); }
