@@ -14,7 +14,7 @@
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
   <link rel="canonical" href="https://mhtjsh.github.io/">
   <link rel="stylesheet" href="assets/css/style.css?v=13">
-  <link rel="stylesheet" href="assets/css/typography.css?v=3">
+  <link rel="stylesheet" href="assets/css/typography.css?v=4">
   <link rel="icon" href="assets/img/perfect_sign.jpg" type="image/jpeg">
 </head>
 <body class="research-profile-page">
@@ -140,14 +140,9 @@
           <h3 class="pub-title"><a href="plans-not-positions/" target="_blank" rel="noopener">Plans, Not Positions</a><span class="project-subtitle">Discrete Step Codes as Compact, Editable Text Latents</span></h3>
           <div class="pub-authors"><em>Mohit Joshi</em>, Soumyadeep Nag, Vasu Sharma, Amit Sheth</div>
           <div class="pub-venue">arXiv:2612.34680 · December 2026</div>
-          <button class="pub-abstract-toggle" onclick="toggleAbstract(this)"><span class="toggle-arrow">&#9656;</span> Summary of work</button>
-          <div class="pub-abstract"><ul>
-            <li><strong>What it is.</strong> A concept model writes a small plan of its answer first, then the text. Discrete Step Codes (DiSC) store that plan as one gist code for the whole answer and one trace code per step.</li>
-            <li><strong>Size.</strong> On math derivations, Cola-DLM needs 4.9 times our bits to reach our score and NCM 12.7 times. A VAE that we trained to save bits needs 0.58 times.</li>
-            <li><strong>Editing.</strong> After its code is changed, a step writes the new value in 90.5% of 306 derivations. The other steps stay the same by design.</li>
-            <li><strong>Placement.</strong> With the same model and the same bits, codes on steps rebuild 47.9% of derivations and codes on fixed runs of positions 17.2%.</li>
-            <li><strong>Still open.</strong> Predicting the codes from the question alone: there DiSC solves 39% of derivations and our GPT baseline about 96%.</li>
-          </ul></div>
+          <div class="research-tags"><span class="research-tag">Concept modelling</span><span class="research-tag">Latent representations</span></div>
+          <button class="pub-abstract-toggle" onclick="toggleAbstract(this)"><span class="toggle-arrow">&#9656;</span> Abstract</button>
+          <div class="pub-abstract">Concept models first write a compact latent that fixes what an answer will say, then decode it into text. They are judged by that text, which hides whether a failure lies in the latent or in the generator that predicts it. We measure the two apart. Decoding the encoded reference answer, we ask how many entropy-coded bits a latent needs to reach a given task score, and whether changing one symbol changes only the text it describes. We also propose Discrete Step Codes (DiSC): one discrete gist code per answer and a small trace code per step, learned by reconstruction through a decoder that writes all steps in parallel. What a code is attached to matters. On grade-school derivations, the same model at the same size recovers 47.9% of the answers when its codes follow the steps and 17.2% when they follow fixed runs of positions, and NCM, which codes runs of positions, needs 12.7 times the bits of DiSC to reach its score (4.2 times on stories, 1.89 times on news summaries). On derivations and stories, editing one trace code rewrites its step and, by design, no other. Generating from the prompt is the open problem. DiSC is close to a masked diffusion model of its size on derivations and behind autoregressive models on all three tasks, because its planners spend several times the bits a token model needs for the whole answer: the codes are easy to decode and hard to predict.</div>
           <div class="pub-links">
             <a href="https://arxiv.org/abs/2612.34680" class="pub-btn" target="_blank" rel="noopener">arXiv</a>
             <a href="plans-not-positions/#video" class="pub-btn" target="_blank" rel="noopener">Video</a>

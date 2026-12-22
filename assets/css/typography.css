@@ -176,3 +176,7 @@
   .research-profile-page .pub-links { gap: .85rem }
   .thesis-project-page .project-breadcrumb { margin-bottom: 1.75rem }
 }
+
+/* topic tags of a research project */
+.research-profile-page .pub-item .research-tags { margin: 0 0 10px; gap: 6px }
+.research-profile-page .pub-item .research-tag { padding: 2px 9px; border: 0; background: var(--tag-bg); color: var(--tag-text); font-size: 12px }
