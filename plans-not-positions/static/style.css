@@ -63,8 +63,9 @@ header h1 span { display: block; font-size: 0.48em; font-weight: 500; letter-spa
 .authors small { color: var(--muted); font-size: 14px; display: block; }
 sup { line-height: 0; }
 .links { display: flex; flex-wrap: wrap; gap: 10px; justify-content: center; }
-.links a { display: inline-flex; align-items: center; gap: 9px; min-height: 44px; padding: 0 18px; border-radius: 99px; background: var(--brand-field); color: #fff; text-decoration: none; font-weight: 600; font-size: 15.5px; }
+.links a, .links .soon { display: inline-flex; align-items: center; gap: 9px; min-height: 44px; padding: 0 18px; border-radius: 99px; background: var(--brand-field); color: #fff; text-decoration: none; font-weight: 600; font-size: 15.5px; }
 .links a:hover { filter: brightness(1.15); }
+.links .soon { background: none; color: var(--muted); border: 1.5px dashed var(--line); }
 .links svg, .links img { width: 20px; height: 20px; }
 
 /* the video */

@@ -132,6 +132,31 @@
     <section class="section" id="research">
       <h2>Research Projects</h2>
 
+      <!-- Plans, Not Positions (DiSC) -->
+      <div class="pub-item">
+        <div class="pub-thumb"><a href="plans-not-positions/" target="_blank" rel="noopener"><img src="assets/img/disc_thumb.png" style="object-position:center" alt="DiSC: the tokens of three steps flow into one code per step, above one code for the whole answer"></a></div>
+        <div class="pub-body">
+          <div class="pub-abbr"><span>Preprint</span></div>
+          <h3 class="pub-title"><a href="plans-not-positions/" target="_blank" rel="noopener">Plans, Not Positions</a><span class="project-subtitle">Discrete Step Codes as Compact, Editable Text Latents</span></h3>
+          <div class="pub-authors"><em>Mohit Joshi</em>, Soumyadeep Nag, Vasu Sharma, Amit Sheth</div>
+          <div class="pub-venue">arXiv:2612.34680 · December 2026</div>
+          <button class="pub-abstract-toggle" onclick="toggleAbstract(this)"><span class="toggle-arrow">&#9656;</span> Summary of work</button>
+          <div class="pub-abstract"><ul>
+            <li><strong>What it is.</strong> A concept model writes a small plan of its answer first, then the text. Discrete Step Codes (DiSC) store that plan as one gist code for the whole answer and one trace code per step.</li>
+            <li><strong>Size.</strong> On math derivations, Cola-DLM needs 4.9 times our bits to reach our score and NCM 12.7 times. A VAE that we trained to save bits needs 0.58 times.</li>
+            <li><strong>Editing.</strong> After its code is changed, a step writes the new value in 90.5% of 306 derivations. The other steps stay the same by design.</li>
+            <li><strong>Placement.</strong> With the same model and the same bits, codes on steps rebuild 47.9% of derivations and codes on fixed runs of positions 17.2%.</li>
+            <li><strong>Still open.</strong> Predicting the codes from the question alone: there DiSC solves 39% of derivations and our GPT baseline about 96%.</li>
+          </ul></div>
+          <div class="pub-links">
+            <a href="https://arxiv.org/abs/2612.34680" class="pub-btn" target="_blank" rel="noopener">arXiv</a>
+            <a href="plans-not-positions/#video" class="pub-btn" target="_blank" rel="noopener">Video</a>
+            <a href="https://huggingface.co/tbhmohit" class="pub-btn" target="_blank" rel="noopener">Models</a>
+            <a href="plans-not-positions/" class="pub-btn" target="_blank" rel="noopener">Project page →</a>
+          </div>
+        </div>
+      </div>
+
       <!-- Therapeutic Workbench -->
       <div class="pub-item">
         <div class="pub-thumb"><img src="assets/img/workbench_thumb.png" alt="Therapeutic Workbench: candidate ranking and knowledge subgraph"></div>
