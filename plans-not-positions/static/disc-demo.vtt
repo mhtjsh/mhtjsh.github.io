@@ -1,0 +1,115 @@
+WEBVTT
+
+00:00:00.500 --> 00:00:02.252
+Think about how you remember yesterday.
+
+00:00:02.722 --> 00:00:07.677
+Not as a recording, but as a gist, plus a few details for each event.
+
+00:00:08.207 --> 00:00:10.119
+DiSC stores an answer that way:
+
+00:00:10.670 --> 00:00:14.723
+a small code for each step, and one gist code for the whole.
+
+00:00:15.134 --> 00:00:19.007
+The decoder writes every step at once, and the words come back.
+
+00:00:19.458 --> 00:00:24.293
+NCM cuts by position instead, like slicing your day into ten-minute blocks,
+
+00:00:24.603 --> 00:00:26.555
+so some codes straddle two steps.
+
+00:00:26.985 --> 00:00:29.878
+Cola-DLM keeps sixteen numbers for every token.
+
+00:00:30.288 --> 00:00:32.741
+That's exact too, but it keeps growing.
+
+00:00:33.211 --> 00:00:35.844
+SONAR squeezes each sentence into one vector,
+
+00:00:36.134 --> 00:00:37.525
+and you get a paraphrase back.
+
+00:00:37.936 --> 00:00:39.387
+The words in red have changed.
+
+00:00:39.717 --> 00:00:41.149
+So where does one word live?
+
+00:00:41.579 --> 00:00:43.170
+In DiSC, with its step.
+
+00:00:43.641 --> 00:00:46.033
+In NCM, across twelve scales.
+
+00:00:46.504 --> 00:00:50.377
+In Cola, with its token, and in SONAR, with its sentence.
+
+00:00:50.888 --> 00:00:53.300
+Now pour in bits until the answers come back.
+
+00:00:53.731 --> 00:00:56.403
+Cola needs about five times as many as DiSC,
+
+00:00:56.814 --> 00:00:58.705
+and NCM almost thirteen.
+
+00:00:59.316 --> 00:01:02.729
+An autoencoder we built to save bits beats us on math.
+
+00:01:03.020 --> 00:01:05.652
+DiSC wins on stories, but not on news.
+
+00:01:06.022 --> 00:01:09.015
+Now swap in one sentence's code from another story.
+
+00:01:09.386 --> 00:01:11.578
+DiSC rewrites that sentence alone.
+
+00:01:12.128 --> 00:01:14.801
+NCM changes five others, or all twelve.
+
+00:01:15.271 --> 00:01:18.985
+At full size it's clean, but costs six times the bits.
+
+00:01:19.475 --> 00:01:23.249
+Across hundreds of stories, that works 94% of the time.
+
+00:01:23.779 --> 00:01:25.711
+On news it mostly fails:
+
+00:01:26.142 --> 00:01:28.353
+there, the gist holds the content.
+
+00:01:28.764 --> 00:01:29.795
+Does placement matter?
+
+00:01:30.265 --> 00:01:32.057
+Same model, same size:
+
+00:01:32.648 --> 00:01:35.020
+on steps, 48% come back.
+
+00:01:35.530 --> 00:01:37.362
+On random cuts, forty-two.
+
+00:01:37.913 --> 00:01:40.125
+On fixed chunks, just seventeen.
+
+00:01:40.635 --> 00:01:42.227
+On stories, it's a tie.
+
+00:01:42.657 --> 00:01:45.510
+The hard part is predicting those codes from the question.
+
+00:01:45.960 --> 00:01:49.313
+There, DiSC is still far behind word-by-word models.
+
+00:01:49.704 --> 00:01:53.978
+But give each step its own code, and you can change one and keep the rest.
+
+00:01:54.428 --> 00:01:56.040
+Plans, not positions.
