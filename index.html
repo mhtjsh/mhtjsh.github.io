@@ -13,7 +13,7 @@
   <link rel="stylesheet" href="assets/fonts/inter.css?v=1">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
   <link rel="canonical" href="https://mhtjsh.github.io/">
-  <link rel="stylesheet" href="assets/css/style.css?v=13">
+  <link rel="stylesheet" href="assets/css/style.css?v=14">
   <link rel="stylesheet" href="assets/css/typography.css?v=4">
   <link rel="icon" href="assets/img/perfect_sign.jpg" type="image/jpeg">
 </head>
@@ -80,7 +80,7 @@
   <main class="container">
 
     <!-- ========== ABOUT ========== -->
-    <section class="about" id="about">
+    <section class="about" id="about" data-ref>
       <div class="clearfix">
         <div class="profile">
           <div class="img-wrap"><img src="assets/img/profile.png" alt="Mohit Joshi"></div>
@@ -129,11 +129,11 @@
     <hr>
 
     <!-- ========== RESEARCH PROJECTS ========== -->
-    <section class="section" id="research">
+    <section class="section" id="research" data-ref>
       <h2>Research Projects</h2>
 
       <!-- Plans, Not Positions (DiSC) -->
-      <div class="pub-item">
+      <div class="pub-item" id="plans-not-positions" data-ref>
         <div class="pub-thumb"><a href="plans-not-positions/" target="_blank" rel="noopener"><img src="assets/img/disc_thumb.png" style="object-position:center" alt="DiSC: the tokens of three steps flow into one code per step, above one code for the whole answer"></a></div>
         <div class="pub-body">
           <div class="pub-abbr"><span>Preprint</span></div>
@@ -152,7 +152,7 @@
       </div>
 
       <!-- Therapeutic Workbench -->
-      <div class="pub-item">
+      <div class="pub-item" id="therapeutic-workbench" data-ref>
         <div class="pub-thumb"><img src="assets/img/workbench_thumb.png" alt="Therapeutic Workbench: candidate ranking and knowledge subgraph"></div>
         <div class="pub-body">
           <div class="pub-abbr"><span>Open Source</span></div>
@@ -176,7 +176,7 @@
       </div>
 
       <!-- Size Penalty Loss -Thesis -->
-      <div class="pub-item">
+      <div class="pub-item" id="size-penalty-loss" data-ref>
         <div class="pub-thumb"><img src="assets/img/thesis_thumb.png" alt="Size Penalty Loss"></div>
         <div class="pub-body">
           <div class="pub-abbr"><span>Undergraduate Thesis</span></div>
@@ -195,7 +195,7 @@
       </div>
 
       <!-- Uncertainty-Aware -->
-      <div class="pub-item">
+      <div class="pub-item" id="medical-reasoning-uncertainty" data-ref>
         <div class="pub-body">
           <div class="pub-abbr"><span>IIT Bombay</span></div>
           <h3 class="pub-title">Uncertainty-Aware Medical Reasoning in Language Models</h3>
@@ -208,7 +208,7 @@
       </div>
 
       <!-- Neurodegeneration -->
-      <div class="pub-item">
+      <div class="pub-item" id="neurodegenerative-disease" data-ref>
         <div class="pub-body">
           <div class="pub-abbr"><span>IIT Bombay</span></div>
           <h3 class="pub-title">Mechanistic Deep Learning for Predicting Neurodegenerative Disease Progression</h3>
@@ -221,7 +221,7 @@
       </div>
 
       <!-- Protein-DNA -->
-      <div class="pub-item">
+      <div class="pub-item" id="protein-dna-interface" data-ref>
         <div class="pub-body">
           <div class="pub-abbr"><span>IIT Jodhpur</span></div>
           <h3 class="pub-title">Protein–DNA Affinity Interface Analysis Tool</h3>
@@ -237,7 +237,7 @@
       </div>
 
       <!-- COVID -->
-      <div class="pub-item">
+      <div class="pub-item" id="post-covid-immune-signature" data-ref>
         <div class="pub-body">
           <div class="pub-abbr"><span>Self-Supervised</span></div>
           <h3 class="pub-title">Immune Signature Analysis in Post-Acute COVID-19 Lung Sequelae</h3>
@@ -255,10 +255,10 @@
     <hr>
 
     <!-- ========== EXPERIENCE ========== -->
-    <section class="section" id="experience">
+    <section class="section" id="experience" data-ref>
       <h2>Experience</h2>
       <ul class="exp-list">
-        <li>
+        <li id="iairo" data-ref>
           <div class="exp-head">
             <h3 class="exp-org">Indian AI Research Organisation (IAIRO)</h3>
             <span class="exp-date">Aug 2026 – Present</span>
@@ -266,7 +266,7 @@
           <div class="exp-role">Pre-training Researcher</div>
           <div class="exp-desc">Research on Diffusion Transformer (DiT): Understanding the process of Staged representation learning of language to give parallel and long context reasoning.</div>
         </li>
-        <li>
+        <li id="ucsf" data-ref>
           <div class="exp-head">
             <h3 class="exp-org">University of California San Francisco (UCSF)</h3>
             <span class="exp-date">Apr 2026 – Present</span>
@@ -275,7 +275,7 @@
           <div class="exp-advisor"><span class="detail-label">Advisor</span> <a href="https://medicine.ucsf.edu/people/vivek-rudrapatna" target="_blank">Dr. Vivek Rudrapatna</a> <span class="advisor-affiliation">· Department of Medicine</span></div>
           <div class="exp-desc">Offline RL and causal inference for drug repurposing using EHR data. Building emulation frameworks to evaluate drug-repurposing candidates using LINCS L1000.</div>
         </li>
-        <li>
+        <li id="iit-bombay" data-ref>
           <div class="exp-head">
             <h3 class="exp-org">Indian Institute of Technology Bombay (IITB)</h3>
             <span class="exp-date">Aug 2025 – Jun 2026</span>
@@ -284,7 +284,7 @@
           <div class="exp-advisor"><span class="detail-label">Advisor</span> <a href="https://www.kcdh.iitb.ac.in/~kshitij/browser/" target="_blank">Dr. Kshitij Jadhav</a> <span class="advisor-affiliation">· Koita Centre for Digital Health, Dept. of CS</span></div>
           <div class="exp-desc">Designed the Size Penalty Loss for stroke segmentation, built multimodal imaging pipelines, worked on uncertainty-aware medical reasoning and mechanistic deep learning for neurodegeneration. Coursework in Computer Vision and Biophysics.</div>
         </li>
-        <li>
+        <li id="iit-jodhpur" data-ref>
           <div class="exp-head">
             <h3 class="exp-org">Indian Institute of Technology Jodhpur (IITJ)</h3>
             <span class="exp-date">May 2025 – Jun 2025</span>
@@ -299,9 +299,9 @@
     <hr>
 
     <!-- ========== EDUCATION ========== -->
-    <section class="section" id="education">
+    <section class="section" id="education" data-ref>
       <h2>Education</h2>
-      <div class="edu-item">
+      <div class="edu-item" id="iar" data-ref>
         <div class="edu-icon">🎓</div>
         <div class="edu-body">
           <h3 class="edu-name">Institute of Advanced Research</h3>
@@ -309,7 +309,7 @@
           <div class="edu-meta">Jul 2022 – Jun 2026 · CGPA: 8.42/10.0 · Top 10% of class</div>
         </div>
       </div>
-      <div class="edu-item">
+      <div class="edu-item" id="iit-bombay-exchange" data-ref>
         <div class="edu-icon">🎓</div>
         <div class="edu-body">
           <h3 class="edu-name">Indian Institute of Technology Bombay</h3>
@@ -323,11 +323,11 @@
     <hr>
 
     <!-- ========== EXPLORATORY PROJECTS ========== -->
-    <section class="section" id="exploratory">
+    <section class="section" id="exploratory" data-ref>
       <h2>Exploratory Projects</h2>
 
       <!-- PINNs -->
-      <div class="pub-item">
+      <div class="pub-item" id="pinns" data-ref>
         <div class="pub-body">
           <div class="pub-abbr"><span>Self-Supervised</span></div>
           <h3 class="pub-title">Physics-Informed Neural Networks (PINNs) for Partial Differential Equations</h3>
@@ -342,7 +342,7 @@
       </div>
 
       <!-- PySR -->
-      <div class="pub-item">
+      <div class="pub-item" id="sir-symbolic-regression" data-ref>
         <div class="pub-body">
           <div class="pub-abbr"><span>Self_supervised</span></div>
           <h3 class="pub-title">Symbolic Regression &amp; Sparse Identification for SIR Epidemic Modeling</h3>
@@ -360,12 +360,12 @@
     <hr>
 
     <!-- ========== TECHNICAL WRITEUPS ========== -->
-    <section class="section" id="writing" aria-labelledby="writing-title">
+    <section class="section" id="writing" data-ref aria-labelledby="writing-title">
       <div class="section-heading-row">
         <h2 id="writing-title">Technical Writeups</h2>
         <a href="technical/" class="writing-back">All writeups →</a>
       </div>
-      <article class="pub-item">
+      <article class="pub-item" id="implicit-rewards" data-ref>
         <div class="pub-body">
           <div class="pub-abbr"><span>Hypothesis work · May 2026</span></div>
           <h3 class="pub-title"><a href="implicit-rewards/">Domain-Agnostic Implicit Rewards in Generative Models</a><span class="project-subtitle">Decoupling Reasoning Quality from Quantity of Knowledge</span></h3>
@@ -380,7 +380,7 @@
     <hr>
 
     <!-- ========== NEWS ========== -->
-    <section class="section" id="news">
+    <section class="section" id="news" data-ref>
       <h2>News</h2>
       <table class="news-table">
         <tr><td class="date">Aug 2026</td><td class="desc">Started research at <a href="https://www.iairo.ai/" target="_blank"><strong>Indian AI Research Organisation (IAIRO)</strong></a> in <strong>Pre-training</strong></td></tr>
@@ -399,12 +399,12 @@
     <hr>
 
     <!-- ========== TEACHING ========== -->
-    <section class="section" id="teaching">
+    <section class="section" id="teaching" data-ref>
       <div class="section-heading-row">
         <h2>Teaching</h2>
         <span class="section-eyebrow">SLM++ Bootcamp · Cohort 1</span>
       </div>
-      <article class="teaching-card">
+      <article class="teaching-card" id="slm-bootcamp" data-ref>
         <div class="teaching-video">
           <iframe
             src="https://www.youtube-nocookie.com/embed/2ZRB0EY8uKE"
@@ -435,13 +435,13 @@
     <hr>
 
     <!-- ========== COURSES ========== -->
-    <section class="section" id="courses">
+    <section class="section" id="courses" data-ref>
       <div class="section-heading-row">
         <h2>Courses / MOOCs Taken</h2>
         <span class="section-eyebrow">Selected independent coursework</span>
       </div>
 
-      <article class="course-item">
+      <article class="course-item" id="flow-matching-course" data-ref>
         <div class="course-meta">MIT 6.S184 · IAP 2026 · 3 units</div>
         <h3><a href="https://diffusion.csail.mit.edu/2026/index.html" target="_blank" rel="noopener">Introduction to Flow Matching and Diffusion Models 2026</a></h3>
         <p class="course-subtitle">Generative AI with Stochastic Differential Equations</p>
@@ -484,7 +484,7 @@
         </div>
       </article>
 
-      <article class="course-item">
+      <article class="course-item" id="imitation-learning-course" data-ref>
         <div class="course-meta">Open lecture series · 10 parts · 2022</div>
         <h3><a href="https://youtube.com/playlist?list=PLQZQ7N26C6ba2BDFVULmmBYC80cX6pNjZ&amp;si=D9ri-o34Vft-JMTT" target="_blank" rel="noopener">Imitation Learning: A Series of Deep Dives</a></h3>
         <p class="course-subtitle">A general framework for learning from demonstrations, feedback, and interventions</p>
@@ -532,7 +532,7 @@
     <hr>
 
     <!-- ========== AWARDS ========== -->
-    <section class="section" id="awards">
+    <section class="section" id="awards" data-ref>
       <h2>Awards &amp; Honors</h2>
       <ul class="awards-list">
         <li><strong>IITB Research Internship Award 2025–26</strong> -selected for exchange semester at IIT Bombay from 3,000 candidates</li>
@@ -546,7 +546,7 @@
     <hr>
 
     <!-- ========== CONTACT ========== -->
-    <section class="section" id="contact">
+    <section class="section" id="contact" data-ref>
       <h2>Get in Touch</h2>
       <p style="font-size:15px;color:var(--text-light);margin-bottom:1.2rem;">
         Interested in collaborating, have research questions, or just want to chat? Drop me a message.
@@ -580,6 +580,7 @@
   </div>
 
   <script src="assets/js/main.js?v=12"></script>
+  <script src="assets/js/sections.js?v=1"></script>
   <script>
     function toggleAbstract(btn) {
       const abstract = btn.nextElementSibling;
