@@ -2388,3 +2388,10 @@ a { text-underline-offset: .2em; text-decoration-thickness: 1px }
   body { padding-top: 0; color: #000; background: #fff }
   .navbar, .toc-sidebar, .cmd-overlay, .link-preview { display: none }
 }
+
+/* links to sections (sections.js) */
+[data-ref] { scroll-margin-top: 84px; }
+.ref { margin-left: .4em; font-weight: 400; color: var(--text-muted); text-decoration: none; opacity: 0; transition: opacity .15s; font-size: .8em; letter-spacing: 0; white-space: nowrap; }
+:is(h1, h2, h3, summary, .exp-org):hover > .ref, .ref:focus-visible { opacity: 1; }
+.ref:hover { color: var(--accent); }
+@media (hover: none) { .ref { opacity: .5; } }
