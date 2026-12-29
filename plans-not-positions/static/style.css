@@ -244,3 +244,11 @@ footer a { color: #fff; }
   table { font-size: 14px; }
 }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+
+/* links to sections (sections.js) */
+[data-ref] { scroll-margin-top: 0; }
+.ref { margin-left: .4em; font-weight: 400; color: var(--muted); text-decoration: none; opacity: 0; transition: opacity .15s; font-size: .8em; letter-spacing: 0; white-space: nowrap; }
+:is(h1, h2, h3, summary, .exp-org):hover > .ref, .ref:focus-visible { opacity: 1; }
+.ref:hover { color: var(--brand); }
+@media (hover: none) { .ref { opacity: .5; } }
+nav .navlinks a[aria-current] { color: var(--ink); }
